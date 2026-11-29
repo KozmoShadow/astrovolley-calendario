@@ -458,6 +458,24 @@ mezzo campionato: non togliere quel controllo.
   squadre diverse**, non due grafie della stessa: e' per questo che ogni voce
   dichiara il proprio `campionato`.
 
+## Link diretti a una partita (`?partita=`)
+- `?partita=<id>` apre direttamente la scheda di dettaglio di quella partita,
+  sopra la vista corrente: e' il link che produce "Condividi partita".
+- Le partite **non hanno un id** in `schedule.json`. L'id e' un hash FNV-1a a
+  32 bit in base36 (5-7 caratteri) di `matchKey()` (`data|casa|trasferta|id
+  campionato`), calcolato in `matchId()`. Le 346 partite attuali non hanno
+  collisioni.
+- L'id **dipende da data, nomi delle squadre e id del campionato**: se l'importer
+  cambia uno di questi (refuso corretto, squadra rinominata) il link gia'
+  condiviso non trova piu' la partita. In quel caso la pagina resta normale e il
+  parametro viene tolto dall'indirizzo, senza errori.
+- `?partita=` non e' un filtro: non compare nel valore di ritorno di
+  `applyUrlState()` e non apre la vista Calendario. Da solo, con un id
+  sconosciuto, lascia la landing con le card.
+- Aprire la scheda scrive il parametro (`pushState`), chiuderla lo toglie
+  (`replaceState`): "Indietro" chiude la scheda invece di uscire dal sito, e
+  ricaricare la pagina dopo averla chiusa non la riapre.
+
 ## Vista "Calendario" (`?vista=calendario`)
 - La sezione **non e' una pagina a parte**: e' una vista della stessa pagina.
   `#vista-squadra` (classifica + giornata in corso) e `#vista-calendario` stanno

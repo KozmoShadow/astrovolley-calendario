@@ -24,6 +24,7 @@ const state = {
   calendario: false, // true = vista "Calendario" (solo partite, senza classifica)
   filtro: "tutte", // filtro della vista calendario: tutte|disputate|da-disputare
   calRows: [], // partite mostrate nella vista calendario (per la scheda dettagli)
+  partita: "", // id breve della partita aperta nella scheda ("" = scheda chiusa)
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -232,6 +233,9 @@ function syncUrl(opts = {}) {
     // dire nulla di nuovo.
     if (state.filtro !== "tutte") params.set("filtro", state.filtro);
   }
+  // La partita aperta va nell'indirizzo: e' quello che rende il link
+  // condivisibile. Sta per ultima, dopo i filtri, cosi' si legge meglio.
+  if (state.partita) params.set("partita", state.partita);
   const qs = params.toString();
   const url = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
   if (url === `${window.location.pathname}${window.location.search}${window.location.hash}`) return;
@@ -257,6 +261,10 @@ function applyUrlState() {
   const scelto = campionato || legacy;
   state.panel = state.competitions.some((c) => c.id === scelto) ? scelto : "";
   state.round = null;
+  state.partita = (params.get("partita") || "").trim();
+  // `partita` non entra qui: non e' un filtro che cambia la vista, e' solo una
+  // scheda da aprire sopra la pagina. Se l'id e' sconosciuto si resta sulla
+  // landing invece di finire su un calendario vuoto di senso.
   return Boolean(state.team || state.panel || state.calendario);
 }
 
@@ -498,7 +506,24 @@ function mostraVistaCalendario(on, opts = {}) {
   if (!opts.fromUrl) syncUrl();
 }
 
-function openMatchModal(m) {
+// Ritrova la partita dall'id nell'indirizzo e ne apre la scheda. L'id puo'
+// essere vecchio o sbagliato (partita sparita dal calendario): in quel caso
+// non si apre niente e la pagina resta quella normale.
+function apriPartitaDaUrl() {
+  const id = state.partita;
+  if (!id) return;
+  const m = allMatches().find((x) => matchId(x) === id);
+  if (!m) {
+    // Id che non corrisponde a niente: si toglie dall'indirizzo, cosi' un
+    // ricaricamento non riprova all'infinito un link morto.
+    state.partita = "";
+    syncUrl({ replace: true });
+    return;
+  }
+  openMatchModal(m, { fromUrl: true });
+}
+
+function openMatchModal(m, opts = {}) {
   if (!m) return;
   const d = parseDate(m.data);
   const giorno = d ? fmtDay(d) : "";
@@ -626,6 +651,10 @@ function openMatchModal(m) {
   $("#modal-content .sheet-close")?.addEventListener("click", closeModal);
   $("#share-match")?.addEventListener("click", () => condividiPartita(m, quando));
   openModal();
+  // L'indirizzo porta la partita aperta: cosi' il link incollato in chat
+  // riapre questa scheda e non la lista intera.
+  state.partita = matchId(m);
+  if (!opts.fromUrl) syncUrl();
 }
 
 // Iniziali per il segnaposto quando manca il logo: "ASD Astrovolley" -> "AA".
@@ -640,7 +669,13 @@ async function condividiPartita(m, quando) {
   const testo = `${titolaNome(m.casa)} - ${titolaNome(m.trasferta)}${
     quando ? ` · ${quando}` : ""
   }${m.palestra ? ` · ${titolaNome(m.palestra)}` : ""}`;
-  const url = window.location.href;
+  // Il link deve portare alla scheda di QUESTA partita, non alla pagina che
+  // si sta guardando: altrimenti chi lo apre si trova tutto il calendario.
+  // Si parte dall'indirizzo attuale (che tiene filtri e vista) e si impone
+  // l'id, cosi' non si perdono ?squadra= o ?campionato=.
+  const params = new URLSearchParams(window.location.search);
+  params.set("partita", matchId(m));
+  const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
   if (navigator.share) {
     try {
       await navigator.share({ title: "ASD Astrovolley", text: testo, url });
@@ -669,11 +704,19 @@ function openModal() {
   modal.querySelector(".modal-close").focus();
 }
 
-function closeModal() {
+function closeModal(opts = {}) {
   const modal = $("#match-modal");
   if (!modal || modal.hidden) return;
   modal.hidden = true;
   document.body.classList.remove("modal-open");
+  // Chiudere la scheda deve togliere ?partita=: altrimenti ricaricando la
+  // pagina si riaprirebbe il dettaglio appena chiuso. Si sostituisce la voce
+  // di cronologia invece di aggiungerne una, altrimenti "Indietro" passerebbe
+  // da URL identici.
+  if (state.partita) {
+    state.partita = "";
+    if (!opts.fromUrl) syncUrl({ replace: true });
+  }
 }
 
 // ------------------------------------------------------- ingrandimento logo
@@ -1294,6 +1337,19 @@ function matchKey(m) {
   return [m.data, m.casa, m.trasferta, m._comp?.id || m.campionato || ""].join("|");
 }
 
+// Le partite non hanno un id nel JSON: se ne ricava uno breve e stabile dalla
+// stessa chiave usata per ritrovarle. FNV-1a a 32 bit in base36: 5-7 caratteri,
+// nessuna collisione sulle 346 partite attuali. Deve restare identico tra
+// generazioni diverse, altrimenti i link gia' condivisi si rompono.
+function matchId(m) {
+  let h = 0x811c9dc5;
+  for (const ch of new TextEncoder().encode(matchKey(m))) {
+    h ^= ch;
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36);
+}
+
 // La prossima partita e' un bersaglio di click a se': sta dentro la card (che
 // porta al calendario) ma aprira' la scheda di quella singola partita.
 function nextMatchHtml(next, slug) {
@@ -1534,6 +1590,11 @@ async function init() {
   // la classifica e la giornata sono gia' pronte se si torna indietro.
   if (vuoleCalendario) mostraVistaCalendario(true, { fromUrl: true });
   if (daUrl) syncUrl({ replace: true });
+  // Un link con ?partita= apre subito la scheda di quella partita. Si cerca
+  // dopo il primo disegno: prima le partite non sarebbero ancora in memoria.
+  // Un id vecchio o sbagliato non deve rompere niente: se non si trova, si
+  // resta sulla pagina normale.
+  if (state.partita) apriPartitaDaUrl();
   window.addEventListener("popstate", () => {
     state.team = "";
     state.panel = "";
@@ -1544,6 +1605,9 @@ async function init() {
     if (conFiltri) showCalendar(state.team, vuoleCal ? "calendario" : "classifica");
     else showLanding({ fromUrl: true });
     mostraVistaCalendario(vuoleCal, { fromUrl: true });
+    // "Indietro" dalla scheda aperta la richiude; "avanti" la riapre.
+    if (state.partita) apriPartitaDaUrl();
+    else closeModal({ fromUrl: true });
     syncUrl({ replace: true });
   });
 
