@@ -525,6 +525,23 @@
   color: #6b5a79;
 }
 
+/* Badge dell'ente, come nel resto del sito: FIPAV blu, ASI verde. Sta nella
+   riga della data e va a capo con lei sui telefoni stretti, senza allargare la
+   scheda. */
+.prn-ente {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.prn-ente-fipav { color: #a9ccf2; background: rgba(47, 125, 209, 0.22); }
+.prn-ente-asi { color: #9ce6bf; background: rgba(35, 178, 109, 0.22); }
+.prn-ente-manuale { color: var(--muted); background: rgba(214, 194, 228, 0.16); }
+
 /* La palestra e' un'informazione pratica: si legge, ma non ruba l'occhio
    alla partita. Va a capo da sola sui telefoni stretti. */
 .prn-palestra {

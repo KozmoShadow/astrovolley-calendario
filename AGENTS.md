@@ -304,6 +304,23 @@ il calendario nel sito pubblico.
 - `dirigenza.js` le unisce alle nostre con il flag `_altra` e mostra il badge
   "Referto <nome>". Arrivano gia' filtrate in casa, quindi non passa da `isAltraSquadra`.
 
+### Badge dell'ente nella pagina prenota (`site/prenota/fonti.js`)
+Il foglio dei turni non porta l'ente: ha solo data, squadre e nomi. Il badge
+FIPAV/ASI si ricava incrociando le righe con `data/schedule.json` **piu'**
+`data/partite-altra-societa.json` (le gare FLAT SPORT sono campionati FIPAV, e
+infatti il badge dice FIPAV, come in dirigenza).
+
+- L'incrocio riusa i tre livelli di `riallineaTurni()`: esatto, poi
+  data+ora+casa, poi giorno+casa+trasferta. Ogni ripiego vale **solo se la
+  corrispondenza e' unica**.
+- Le fonti si leggono in sottofondo, dopo `avvia()`: se i file non arrivano la
+  pagina funziona identica, solo senza badge. Non c'e' attesa all'avvio.
+- Misurato sul foglio reale: 62 badge su 63 righe. L'unica senza badge e' una
+  partita che nel foglio sta in casa con Parco Citta' mentre il calendario la da'
+  in trasferta a Ottaviano: li' nessun badge e' la risposta giusta.
+- Su 364 partite il badge coincide sempre con quello di `chipEnte()` in
+  dirigenza. Se cambia la regola, va cambiata in entrambi i posti.
+
 ### Turni non agganciati: come si recuperano
 `riallineaTurni()` in `dirigenza.js` prova tre livelli, dal piu' certo al meno:
 

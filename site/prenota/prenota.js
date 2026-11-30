@@ -18,7 +18,13 @@
 import { URL_BACKEND, URL_CSV } from "./config.js";
 import { NOMI_REFERTISTI } from "./nomi.js";
 import { PALESTRE } from "./palestre.js";
+import { caricaFonti, etichettaFonte, classeFonte } from "./fonti.js";
 import { titolaNome, impronta, chiavePartita, escapeHtml, MESI, GIORNI } from "../comune.js";
+
+// Dice da quale ente arriva una partita (FIPAV o ASI). Finche' il calendario
+// non e' stato letto risponde sempre null: in quel caso le schede si disegnano
+// senza badge, mai con un badge indovinato.
+let fonteDi = () => null;
 
 const CHIAVE_NOME = "astrovolley.nome";
 
@@ -500,6 +506,15 @@ function schedaHtml(turno, nome) {
 
   const palestra = PALESTRE[turno.chiave] || "";
 
+  // La fonte arriva dal calendario ufficiale, incrociata per data e squadre.
+  // Se il foglio ha un nome scritto diversamente non si trova: meglio nessun
+  // badge di un badge sbagliato.
+  const voce = fonteDi(turno.data, turno.casa, turno.trasferta);
+  const etichetta = etichettaFonte(voce);
+  const badge = etichetta
+    ? `<span class="prn-ente prn-ente-${escapeHtml(classeFonte(voce))}">${escapeHtml(etichetta)}</span>`
+    : "";
+
   let bottone;
   if (mio) {
     bottone = `<button class="prn-btn prn-btn-on" data-azione="libera" data-chiave="${escapeHtml(turno.chiave)}" type="button">Ci sono ✓</button>`;
@@ -519,6 +534,7 @@ function schedaHtml(turno, nome) {
       <div class="prn-info">
         <h3>${escapeHtml(titolaNome(turno.casa))} – ${escapeHtml(titolaNome(turno.trasferta))}</h3>
         <div class="prn-meta">
+          ${badge}
           <span>${escapeHtml(d.sett)} ${escapeHtml(d.g)} ${escapeHtml(d.mese)} · ${escapeHtml(d.ora)}</span>
           ${palestra ? `<span class="dot">·</span>
           <span class="prn-palestra">${escapeHtml(titolaNome(palestra))}</span>` : ""}
@@ -867,3 +883,12 @@ function bind() {
 
 bind();
 avvia();
+
+// Le fonti servono solo al badge, quindi non devono ritardare ne' i nomi ne' i
+// turni: si leggono in sottofondo e, quando arrivano, si ridisegna l'elenco
+// gia' a schermo. Se i file non si leggono si resta senza badge.
+(async () => {
+  fonteDi = await caricaFonti();
+  const nome = localStorage.getItem(CHIAVE_NOME) || "";
+  if (nome && turniCorrenti.length) render(turniCorrenti, nome);
+})();
