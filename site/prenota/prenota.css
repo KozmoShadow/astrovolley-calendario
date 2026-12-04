@@ -549,6 +549,30 @@
   opacity: 0.82;
 }
 
+/* Nota sulla scheda: la partita e' stata spostata (il foglio e' rimasto
+   indietro) oppure il foglio non basta a capire quale gara sia. Il colore
+   distingue i due casi: ambra = informativo, rosso = prenotazione bloccata.
+   Il nome e' diverso da .prn-avviso, che e' il banner fisso in alto. */
+.prn-nota {
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--warn);
+}
+.prn-nota-dubbia {
+  color: var(--loss);
+}
+
+/* Partita annullata: resta in elenco (se qualcuno ci si era prenotato, il nome
+   si vede ancora) ma e' spenta e non c'e' niente da prendere. */
+.prn-turno-annullata {
+  opacity: 0.55;
+}
+.prn-ente-annullata {
+  color: var(--loss);
+  background: rgba(255, 107, 125, 0.16);
+}
+
 /* ---------- lato destro: chi c'e', e il bottone ---------- */
 
 .prn-side {

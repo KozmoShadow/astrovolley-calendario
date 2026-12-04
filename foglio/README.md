@@ -44,9 +44,30 @@ cose in un colpo:
 
 Rilanciarlo non duplica niente: si puo' fare quante volte si vuole.
 
-### Trigger giornaliero (facoltativo)
+### Gare rinviate
 
-Attenzione al menu a tendina, perche' il timer non e' dove sembra: nella finestra
+Una gara rinviata cambia data, quindi la chiave `data|casa|trasferta` non
+combacia piu' e il nome resterebbe appeso alla data vecchia. Lo script riaggancia
+il nome alla partita **piu' vicina** con la stessa coppia casa/trasferta entro
+28 giorni: si sposta il nome, non la riga.
+
+Se due gare sono a pari distanza non indovina: il turno finisce in fondo fra
+quelli "non piu' in calendario", con la sua data vecchia, e il messaggio finale
+dice quante righe controllare. Va sistemato a mano.
+
+Stessa fine per una gara che il calendario non ha piu' (annullata) o che il
+foglio riporta con casa e trasferta invertite: lo script non cancella righe con
+dei nomi sopra.
+
+### Trigger automatico (facoltativo)
+
+C'e' una voce di menu che lo installa per te: **Turni → Installa aggiornamento
+orario** (funzione `installaTrigger`). Aggiunge un trigger orario su
+`riordinaTurni` e non ne crea un secondo se c'e' gia'. Va lanciata una volta
+dall'editor, dopo aver lanciato il riordino almeno una volta dal menu.
+
+In alternativa si installa a mano. Attenzione al menu a tendina, perche' il timer
+non e' dove sembra: nella finestra
 "Modifica trigger" ci sono **due** tendine.
 
 1. Apps Script → icona **orologio** (Trigger) a sinistra → **Aggiungi trigger**.
