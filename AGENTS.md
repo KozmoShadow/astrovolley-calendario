@@ -431,6 +431,18 @@ mezzo campionato: non togliere quel controllo.
   `animation-fill-mode: both` e un ritardo non azzerato, l'elemento resta
   invisibile per tutta la durata del ritardo: chi chiede meno movimento vede la
   pagina vuota per ~400ms. Il blocco in `tema.css` azzera durata **e** ritardo.
+- **Apps Script: `foglio/` e' un progetto solo, con due file che condividono i
+  nomi.** `aggiungi-turni.gs` (riordino) e `prenotazioni.gs` (backend della
+  pagina prenota) stanno nello stesso progetto: vince chi si carica dopo, e in
+  ordine alfabetico e' `prenotazioni.gs`. Le sue `impronta()`,
+  `chiavePartita()`, `dataInTesto()` e `apriFoglio()` sono quindi quelle che
+  girano anche nel riordino (oggi identiche, ma vanno cambiate in entrambi i
+  posti). `trovaRiga()` invece non e' identica: quella del backend vuole un
+  oggetto con `.mappa` e indicizza `t.mappa["data"]`, quindi chiamarla dal
+  riordino moriva con `Cannot read properties of undefined (reading 'data')` —
+  e solo quando c'era almeno un turno orfano da ricomporre, cioe' raramente.
+  La funzione del riordino ora si chiama `trovaRigaTurni()`: un nome nuovo qui
+  va scelto diverso da quelli del backend.
 
 ## Filtri del calendario (site/app.js)
 - La barra in alto mostra **due chip**: l'etichetta della vista attiva
