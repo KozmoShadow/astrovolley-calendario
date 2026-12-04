@@ -67,6 +67,7 @@ function onOpen() {
     .createMenu("Turni")
     .addItem("Riordina e aggiungi partite", "riordinaTurni")
     .addItem("Ripristina nomi dallo storico", "ripristinaDaStorico")
+    .addItem("Installa aggiornamento orario", "installaTrigger")
     .addToUi();
 }
 
@@ -91,6 +92,20 @@ function impronta(valore) {
  */
 function chiavePartita(data, casa, trasferta) {
   return impronta(data) + "|" + impronta(casa) + "|" + impronta(trasferta);
+}
+
+// Quanti giorni di scarto si accettano per riconoscere una gara rinviata. Oltre
+// non si cerca piu': a quel punto il turno va rifatto a mano.
+var FINESTRA_GIORNI = 28;
+
+function msData(testo) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(String(testo == null ? "" : testo));
+  if (!m) return NaN;
+  return Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0));
+}
+
+function distanzaGiorni(a, b) {
+  return Math.abs(msData(a) - msData(b)) / 86400000;
 }
 
 /**
@@ -254,6 +269,27 @@ function riordinaTurni() {
 }
 
 /**
+ * Installa il trigger orario che ricostruisce il tab Turni.
+ *
+ * Il tab Partite si aggiorna da solo, il tab Turni no: senza un trigger il
+ * riordino lo lancia solo chi si ricorda di farlo, e le gare rinviate restano
+ * con la data vecchia per settimane. Va lanciata una volta dall'editor, dopo
+ * aver lanciato il riordino almeno una volta dal menu (serve a memorizzare
+ * l'id del foglio).
+ */
+function installaTrigger() {
+  var esistenti = ScriptApp.getProjectTriggers();
+  for (var i = 0; i < esistenti.length; i++) {
+    if (esistenti[i].getHandlerFunction() === "riordinaTurni") {
+      messaggio("Trigger gia' installato: non ne aggiungo un altro.");
+      return;
+    }
+  }
+  ScriptApp.newTrigger("riordinaTurni").timeBased().everyHours(1).create();
+  messaggio("Trigger orario installato: il tab Turni si riallinea da solo.");
+}
+
+/**
  * Nomi compilati del tab Turni, indicizzati per partita. Le righe senza nomi si
  * ignorano: si ricostruiscono dal calendario.
  */
@@ -306,19 +342,57 @@ function ricostruisci(partite, turni, nomi, larghezza) {
   var righe = [];
   var usate = {};
   var conNomi = 0;
+
+  // Primo passaggio: la partita e' quella, data compresa.
   for (var n = 0; n < elenco.length; n++) {
-    var e = elenco[n];
-    var valori = nomi[e.chiave];
-    if (valori) { usate[e.chiave] = true; conNomi++; }
-    righe.push(componiRiga(e, valori, turni, larghezza));
+    var valori = nomi[elenco[n].chiave];
+    if (!valori) continue;
+    elenco[n].valori = valori;
+    usate[elenco[n].chiave] = true;
+    conNomi++;
+  }
+
+  // Secondo passaggio: la gara e' stata rinviata e il foglio e' rimasto
+  // indietro, quindi la chiave non combacia piu'. Il nome si riattacca alla
+  // partita piu' vicina fra quelle con la stessa coppia casa/trasferta entro
+  // FINESTRA_GIORNI, se quella partita e' ancora senza nomi. Due gare a pari
+  // distanza (le nostre due squadre contro lo stesso avversario) non si
+  // scelgono: il turno resta fra gli orfani.
+  for (var k in nomi) {
+    if (!Object.prototype.hasOwnProperty.call(nomi, k) || usate[k]) continue;
+    var parti = k.split("|");
+    var candidate = [];
+    for (var x = 0; x < elenco.length; x++) {
+      if (elenco[x].valori) continue;
+      if (impronta(elenco[x].casa) !== parti[1] || impronta(elenco[x].trasferta) !== parti[2]) continue;
+      if (distanzaGiorni(elenco[x].data, parti[0]) > FINESTRA_GIORNI) continue;
+      candidate.push(elenco[x]);
+    }
+    if (!candidate.length) continue;
+    candidate.sort(function (a, b) {
+      return distanzaGiorni(a.data, parti[0]) - distanzaGiorni(b.data, parti[0]);
+    });
+    if (
+      candidate.length > 1 &&
+      distanzaGiorni(candidate[0].data, parti[0]) === distanzaGiorni(candidate[1].data, parti[0])
+    ) {
+      continue;
+    }
+    candidate[0].valori = nomi[k];
+    usate[k] = true;
+    conNomi++;
+  }
+
+  for (var n2 = 0; n2 < elenco.length; n2++) {
+    righe.push(componiRiga(elenco[n2], elenco[n2].valori, turni, larghezza));
   }
 
   var orfani = 0;
-  for (var k in nomi) {
-    if (!Object.prototype.hasOwnProperty.call(nomi, k) || usate[k]) continue;
-    var origine = trovaRiga(turni, k);
+  for (var k2 in nomi) {
+    if (!Object.prototype.hasOwnProperty.call(nomi, k2) || usate[k2]) continue;
+    var origine = trovaRiga(turni, k2);
     if (!origine) continue;
-    righe.push(componiRiga(origine, nomi[k], turni, larghezza));
+    righe.push(componiRiga(origine, nomi[k2], turni, larghezza));
     orfani++;
   }
 

@@ -252,6 +252,9 @@ cambia nulla, e il CSV evita di far girare Apps Script a ogni visita.
 **Il file** (`turni.json`) usa lo stesso schema con `addetti_arbitro` come chiave:
 ogni voce si aggancia con `data` + `casa` + `trasferta` scritti come in `schedule.json`.
 Le voci senza partita vengono ignorate, quindi un rinvio non rompe la pagina.
+Ma un rinvio **cambia la chiave**, quindi la voce non viene piu' trovata: la
+recupera `site/prenota/fonti.js` per la pagina prenota (sezione sotto) e
+`foglio/aggiungi-turni.gs` per il foglio (sezione "Tab Turni").
 Il file e' ancora vuoto: finche' il foglio non e' compilato la pagina mostra "da
 assegnare".
 
@@ -304,20 +307,44 @@ il calendario nel sito pubblico.
 - `dirigenza.js` le unisce alle nostre con il flag `_altra` e mostra il badge
   "Referto <nome>". Arrivano gia' filtrate in casa, quindi non passa da `isAltraSquadra`.
 
-### Badge dell'ente nella pagina prenota (`site/prenota/fonti.js`)
-Il foglio dei turni non porta l'ente: ha solo data, squadre e nomi. Il badge
-FIPAV/ASI si ricava incrociando le righe con `data/schedule.json` **piu'**
-`data/partite-altra-societa.json` (le gare FLAT SPORT sono campionati FIPAV, e
-infatti il badge dice FIPAV, come in dirigenza).
+### Calendario ufficiale nella pagina prenota (`site/prenota/fonti.js`)
+Il foglio dei turni e' una **fotografia**: ha data, squadre e nomi, e non si
+aggiorna quando una gara viene rinviata. Il calendario (`data/schedule.json`
+**piu'** `data/partite-altra-societa.json`) invece si aggiorna da solo. `fonti.js`
+incrocia i due e restituisce la partita ufficiale, che serve a tre cose:
 
-- L'incrocio riusa i tre livelli di `riallineaTurni()`: esatto, poi
-  data+ora+casa, poi giorno+casa+trasferta. Ogni ripiego vale **solo se la
-  corrispondenza e' unica**.
+- **la data mostrata**: giorno e ora vengono dal calendario, non dal foglio. Senza
+  questo un refertista prenota il 19 credendo di leggere il 19, e la gara e' il 20
+  (successo davvero, UISP Ercolano di dicembre). La chiave del foglio resta quella
+  su cui si scrive, quindi prenotazione e rinuncia continuano a funzionare;
+- **la palestra**: `PALESTRE` e' indicizzata sulla data del calendario, quindi con
+  un turno rinviato solo la chiave ufficiale la trova;
+- **il badge FIPAV/ASI**: le gare FLAT SPORT sono campionati FIPAV, come in
+  dirigenza.
+
+I livelli, dal piu' certo al meno: esatto, data+ora+casa, giorno+casa+trasferta,
+poi casa+trasferta entro `FINESTRA_GIORNI` (28). I primi tre valgono **solo se la
+corrispondenza e' unica**; il quarto sceglie la partita **piu' vicina** alla data
+del foglio, che e' quella che il foglio stava descrivendo.
+
+- Se due candidate sono a pari distanza la risposta e' `stato: "dubbia"`: la
+  scheda mostra la data del foglio, dice quali partite sono in gioco e **blocca
+  la prenotazione** (la rinuncia resta possibile). Serve solo per il pari
+  merito: con 9/1/2027 (entrambe le squadre contro L'Impronta Andromeda, 18:00 e
+  20:00) vince la 18:00, che e' la piu' vicina al 17:00 scritto nel foglio.
+- Se il calendario ha le stesse squadre **a parti invertite** la risposta e'
+  `stato: "nonCasa"` e la riga non si mostra: e' una trasferta, e in trasferta
+  il referto non si cura. Caso vero: 20/3/2027, il foglio la segna in casa, il
+  calendario la da' a Poggiomarino.
+- Partita annullata nel calendario (`stato: "cancelled"`, succede in ASI): la
+  scheda resta in elenco ma spenta, con badge "Annullata", senza orario e con il
+  bottone disabilitato. Non si prenota, e chi era gia' prenotato si vede ancora.
+- Due righe agganciate alla stessa partita sono un foglio da sistemare: anche li'
+  la prenotazione si blocca, altrimenti la stessa gara prende due refertisti.
+- Una riga che non trova nessuna partita si mostra come prima, senza avvisi: il
+  calendario potrebbe essere incompleto e un allarme a ogni riga sarebbe rumore.
 - Le fonti si leggono in sottofondo, dopo `avvia()`: se i file non arrivano la
-  pagina funziona identica, solo senza badge. Non c'e' attesa all'avvio.
-- Misurato sul foglio reale: 62 badge su 63 righe. L'unica senza badge e' una
-  partita che nel foglio sta in casa con Parco Citta' mentre il calendario la da'
-  in trasferta a Ottaviano: li' nessun badge e' la risposta giusta.
+  pagina funziona identica, con le date del foglio e senza badge.
 - Su 364 partite il badge coincide sempre con quello di `chipEnte()` in
   dirigenza. Se cambia la regola, va cambiata in entrambi i posti.
 
@@ -351,6 +378,26 @@ che ha sfasato i nomi. Lo storico tiene solo l'ultima copia.
 
 Le partite sparite dal calendario non vengono eliminate: finiscono in fondo con i
 loro nomi, per non perdere la traccia di un turno assegnato.
+
+**Gare rinviate.** La chiave contiene la data, quindi un rinvio la rompe e il
+nome resterebbe appeso alla data vecchia (era il difetto vero: turni con date
+vecchie nella pagina prenota). `ricostruisci()` fa un secondo passaggio: un nome
+che non combacia viene riattaccato alla partita **piu' vicina** fra quelle con la
+stessa coppia casa/trasferta entro `FINESTRA_GIORNI` (28), se quella partita e'
+ancora senza nomi. E' la stessa regola di `fonti.js`: se le due implementazioni
+divergono, la pagina e il foglio raccontano due storie diverse.
+
+Due gare a pari distanza non si scelgono: il turno resta orfano. E resta orfano
+anche una riga che nel calendario ha le squadre invertite (una trasferta segnata
+in casa): lo script non cancella righe con dei nomi sopra.
+
+Provato sui dati veri: 7 turni rinviato riagganciati (fra cui il 9/1, che finisce
+sulla 18:00 e non sulla 20:00), 1 orfano (il 20/3 con le parti invertite).
+
+Il tab Turni si riallinea da solo solo se c'e' un trigger: `installaTrigger()`
+(menu "Installa aggiornamento orario") ne crea uno orario e non ne duplica uno
+esistente. Senza trigger il tab resta indietro finche' qualcuno non lancia il
+riordino a mano — ed e' esattamente cosi' che sono nate le date vecchie.
 
 La chiave di confronto e' la stessa del sito: `impronta(data)|impronta(casa)|
 impronta(trasferta)`. Attenzione a `dataInTesto()`: Sheets puo' restituire la data

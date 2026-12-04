@@ -19,11 +19,11 @@ import { URL_BACKEND, URL_CSV } from "./config.js";
 import { NOMI_REFERTISTI } from "./nomi.js";
 import { PALESTRE } from "./palestre.js";
 import { caricaFonti, etichettaFonte, classeFonte } from "./fonti.js";
-import { titolaNome, impronta, chiavePartita, escapeHtml, MESI, GIORNI } from "../comune.js";
+import { titolaNome, impronta, chiavePartita, escapeHtml, escapeAttr, MESI, GIORNI } from "../comune.js";
 
-// Dice da quale ente arriva una partita (FIPAV o ASI). Finche' il calendario
-// non e' stato letto risponde sempre null: in quel caso le schede si disegnano
-// senza badge, mai con un badge indovinato.
+// Dice a quale partita del calendario corrisponde una riga del foglio. Finche'
+// il calendario non e' stato letto risponde sempre null: in quel caso le schede
+// usano la data del foglio, mai una data indovinata.
 let fonteDi = () => null;
 
 const CHIAVE_NOME = "astrovolley.nome";
@@ -490,13 +490,67 @@ function eMio(turno, nome) {
   return (turno.refertisti || []).some((x) => impronta(x) === n);
 }
 
+/**
+ * Data da mostrare e su cui si raggruppano i mesi.
+ *
+ * Il foglio dei turni e' una fotografia: se una gara viene rinviata, la riga
+ * resta con giorno e ora vecchi. Il calendario ufficiale invece si aggiorna da
+ * solo, quindi quando i due si agganciano vince il calendario. Il foglio resta
+ * la fonte dei nomi, e la sua chiave resta quella su cui si scrive.
+ */
+const dataTurno = (t) => (t.uff && t.uff.data) || t.data;
+
+/** "sab 19 dic · 20:00": la data come la legge una persona. */
+function testoData(data) {
+  const p = dataParti(data);
+  return p.g ? `${p.sett} ${p.g} ${p.mese} · ${p.ora}` : String(data || "");
+}
+
+/**
+ * Aggancia ogni turno alla partita del calendario ufficiale.
+ *
+ * Senza questo, un turno rinviato mostra la data vecchia e il refertista
+ * prenota il giorno sbagliato credendo di aver letto giusto.
+ */
+function collegaCalendario(turni) {
+  const perPartita = new Map();
+
+  for (const t of turni) {
+    const voce = fonteDi(t.data, t.casa, t.trasferta);
+    // Il foglio la mette in casa, il calendario la da' in trasferta: non e' un
+    // turno da refertista e non si mostra.
+    t.nascosta = !!voce && voce.stato === "nonCasa";
+    t.uff = voce && voce.stato !== "dubbia" && voce.stato !== "nonCasa" ? voce : null;
+    t.dubbia = !!voce && voce.stato === "dubbia";
+    t.alternative = (voce && voce.alternative) || [];
+    t.annullata = !!(t.uff && t.uff.annullata);
+    t.doppia = false;
+    if (!t.uff) continue;
+    const k = chiavePartita(t.uff.data, t.uff.casa, t.uff.trasferta);
+    if (!perPartita.has(k)) perPartita.set(k, []);
+    perPartita.get(k).push(t);
+  }
+
+  // Due righe agganciate alla stessa partita (la vecchia rimasta e quella
+  // nuova) sono un foglio da sistemare: lasciarle prenotabili darebbe due
+  // refertisti alla stessa gara.
+  for (const lista of perPartita.values()) {
+    if (lista.length < 2) continue;
+    for (const t of lista) t.doppia = true;
+  }
+}
+
 function schedaHtml(turno, nome) {
   const mio = eMio(turno, nome);
   const occupato = (turno.refertisti || []).length > 0;
-  const d = dataParti(turno.data);
+  const d = dataParti(dataTurno(turno));
+  const spostata = !!(turno.uff && turno.uff.data !== turno.data);
+  const annullata = !!turno.annullata;
+  const bloccato = turno.dubbia || turno.doppia;
 
   const classi = ["prn-turno"];
-  if (mio) classi.push("prn-turno-mio");
+  if (annullata) classi.push("prn-turno-annullata");
+  else if (mio) classi.push("prn-turno-mio");
   else if (occupato) classi.push("prn-turno-pieno");
 
   // Un solo posto: o l'avatar di chi c'e', o il cerchio tratteggiato vuoto.
@@ -504,24 +558,45 @@ function schedaHtml(turno, nome) {
     ? avatar(turno.refertisti[0], "sm")
     : `<span class="prn-slot"></span>`;
 
-  const palestra = PALESTRE[turno.chiave] || "";
+  // La palestra e' indicizzata sulla data del calendario: con un turno rinviato
+  // la chiave del foglio non la trova, quella ufficiale si'.
+  const chiaveCalendario = turno.uff
+    ? chiavePartita(turno.uff.data, turno.uff.casa, turno.uff.trasferta)
+    : turno.chiave;
+  const palestra = PALESTRE[chiaveCalendario] || PALESTRE[turno.chiave] || "";
 
   // La fonte arriva dal calendario ufficiale, incrociata per data e squadre.
   // Se il foglio ha un nome scritto diversamente non si trova: meglio nessun
   // badge di un badge sbagliato.
-  const voce = fonteDi(turno.data, turno.casa, turno.trasferta);
-  const etichetta = etichettaFonte(voce);
+  const etichetta = etichettaFonte(turno.uff);
   const badge = etichetta
-    ? `<span class="prn-ente prn-ente-${escapeHtml(classeFonte(voce))}">${escapeHtml(etichetta)}</span>`
+    ? `<span class="prn-ente prn-ente-${escapeHtml(classeFonte(turno.uff))}">${escapeHtml(etichetta)}</span>`
+    : "";
+  const badgeAnnullata = annullata
+    ? `<span class="prn-ente prn-ente-annullata">Annullata</span>`
     : "";
 
+  let avviso = "";
+  if (turno.doppia) {
+    avviso = `<p class="prn-nota prn-nota-dubbia">Questa partita compare due volte nel foglio: la prenotazione e' bloccata. Avvisa la dirigenza.</p>`;
+  } else if (turno.dubbia) {
+    const quando = turno.alternative.map((x) => testoData(x)).join(" oppure ");
+    avviso = `<p class="prn-nota prn-nota-dubbia">Il foglio non basta a capire di quale partita si tratta: il calendario ha ${quando}. Prenotazione bloccata, avvisa la dirigenza.</p>`;
+  } else if (spostata) {
+    avviso = `<p class="prn-nota prn-nota-spostata">Partita spostata: il foglio riporta ancora ${escapeHtml(testoData(turno.data))}.</p>`;
+  }
+
   let bottone;
-  if (mio) {
-    bottone = `<button class="prn-btn prn-btn-on" data-azione="libera" data-chiave="${escapeHtml(turno.chiave)}" type="button">Ci sono ✓</button>`;
+  if (annullata) {
+    bottone = `<button class="prn-btn" type="button" disabled title="Partita annullata: non c'e' niente da refertare">Annullata</button>`;
+  } else if (mio) {
+    bottone = `<button class="prn-btn prn-btn-on" data-azione="libera" data-chiave="${escapeAttr(turno.chiave)}" type="button">Ci sono ✓</button>`;
   } else if (occupato) {
-    bottone = `<button class="prn-btn" type="button" disabled title="Turno gia' preso da ${escapeHtml(turno.refertisti.join(", "))}">Occupato</button>`;
+    bottone = `<button class="prn-btn" type="button" disabled title="Turno gia' preso da ${escapeAttr(turno.refertisti.join(", "))}">Occupato</button>`;
+  } else if (bloccato) {
+    bottone = `<button class="prn-btn" type="button" disabled title="Turno da verificare con la dirigenza">Da verificare</button>`;
   } else {
-    bottone = `<button class="prn-btn" data-azione="prenota" data-chiave="${escapeHtml(turno.chiave)}" type="button">Ci sono</button>`;
+    bottone = `<button class="prn-btn" data-azione="prenota" data-chiave="${escapeAttr(turno.chiave)}" type="button">Ci sono</button>`;
   }
 
   return `
@@ -535,10 +610,12 @@ function schedaHtml(turno, nome) {
         <h3>${escapeHtml(titolaNome(turno.casa))} – ${escapeHtml(titolaNome(turno.trasferta))}</h3>
         <div class="prn-meta">
           ${badge}
-          <span>${escapeHtml(d.sett)} ${escapeHtml(d.g)} ${escapeHtml(d.mese)} · ${escapeHtml(d.ora)}</span>
+          ${badgeAnnullata}
+          <span>${escapeHtml(d.sett)} ${escapeHtml(d.g)} ${escapeHtml(d.mese)}${annullata ? "" : ` · ${escapeHtml(d.ora)}`}</span>
           ${palestra ? `<span class="dot">·</span>
           <span class="prn-palestra">${escapeHtml(titolaNome(palestra))}</span>` : ""}
         </div>
+        ${avviso}
       </div>
       <div class="prn-side">
         <div class="prn-stack">${stack}</div>
@@ -609,7 +686,7 @@ function contaMese(lista, nome) {
 
 function cardMese(chiave, lista, nome) {
   const { liberi, mie } = contaMese(lista, nome);
-  const primo = dataParti(lista[0].data);
+  const primo = dataParti(dataTurno(lista[0]));
 
   let stato = "pieno";
   if (liberi > 0) stato = liberi === lista.length ? "libero" : "parziale";
@@ -634,8 +711,8 @@ function cardMese(chiave, lista, nome) {
 
 function render(turni, nome) {
   const futuri = turni
-    .filter((t) => t.data)
-    .sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0));
+    .filter((t) => !t.nascosta && dataTurno(t))
+    .sort((a, b) => (dataTurno(a) < dataTurno(b) ? -1 : dataTurno(a) > dataTurno(b) ? 1 : 0));
 
   nascondi($("prn-loading"));
 
@@ -649,7 +726,7 @@ function render(turni, nome) {
 
   const perMese = new Map();
   futuri.forEach((t) => {
-    const k = meseDi(t.data);
+    const k = meseDi(dataTurno(t));
     if (!perMese.has(k)) perMese.set(k, []);
     perMese.get(k).push(t);
   });
@@ -662,7 +739,7 @@ function render(turni, nome) {
       .map(([k, lista]) => cardMese(k, lista, nome))
       .join("")}</div>`;
     $("prn-sub").textContent =
-      `${futuri.length} partite in casa, da ${nomeMese(meseDi(futuri[0].data))}. Scegli il mese.`;
+      `${futuri.length} partite in casa, da ${nomeMese(meseDi(dataTurno(futuri[0])))}. Scegli il mese.`;
   } else {
     const lista = perMese.get(meseAperto);
     const { liberi } = contaMese(lista, nome);
@@ -694,6 +771,7 @@ async function aggiorna(nome, opzioni = {}) {
     // paragone per capire, al controllo dopo, se e' cambiato qualcosa.
     turniVisti = letti;
     const turni = applicaModifiche(letti);
+    collegaCalendario(turni);
     turniCorrenti = turni;
     render(turni, nome);
     nascondiAvvisoAggiorna();
@@ -884,11 +962,14 @@ function bind() {
 bind();
 avvia();
 
-// Le fonti servono solo al badge, quindi non devono ritardare ne' i nomi ne' i
-// turni: si leggono in sottofondo e, quando arrivano, si ridisegna l'elenco
-// gia' a schermo. Se i file non si leggono si resta senza badge.
+// Il calendario serve a correggere le date dei turni, quindi non deve ritardare
+// ne' i nomi ne' i turni: si legge in sottofondo e, quando arriva, si ridisegna
+// l'elenco gia' a schermo. Se i file non si leggono resta la data del foglio.
 (async () => {
   fonteDi = await caricaFonti();
   const nome = localStorage.getItem(CHIAVE_NOME) || "";
-  if (nome && turniCorrenti.length) render(turniCorrenti, nome);
+  if (nome && turniCorrenti.length) {
+    collegaCalendario(turniCorrenti);
+    render(turniCorrenti, nome);
+  }
 })();
