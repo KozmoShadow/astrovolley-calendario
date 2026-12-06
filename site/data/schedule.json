@@ -1,7 +1,7 @@
 {
   "societa": "ASD ASTROVOLLEY",
   "stagione": "2026/27",
-  "generato_il": "2026-12-04T00:33:59+00:00",
+  "generato_il": "2026-12-06T23:00:34+00:00",
   "fonte_primaria": "fipav_napoli",
   "live": {
     "base_url": "https://www.fipavnapoli.it",
@@ -4593,12 +4593,12 @@
           "data": "2026-12-06 18:00",
           "casa": "ASD Astrovolley",
           "trasferta": "Oplontis",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "0 - 3",
+          "parziali": "20-25 17-25 21-25",
           "palestra": "IC \"Custra\"",
           "indirizzo": "Via Modigliani, 1, Cercola",
           "gara": "822",
-          "stato": "pending",
+          "stato": "completed",
           "logo_casa": "assets/loghi/asi/squadra-149.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-148.webp"
         },
@@ -4745,24 +4745,6 @@
           "stato": "pending",
           "logo_casa": "assets/loghi/asi/squadra-159.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-157.webp"
-        },
-        {
-          "fonte": "asi",
-          "campionato_id": "asi-open-misto-elite",
-          "campionato": "Open Misto Élite - Girone Unico",
-          "girone": "Open Misto Élite - Girone Unico",
-          "giornata": "1",
-          "data": "2026-12-16 21:00",
-          "casa": "Smile Team",
-          "trasferta": "Volley Mugnano Flame",
-          "risultato": "",
-          "parziali": "",
-          "palestra": "SMS \"M. Schipa\"",
-          "indirizzo": "Plesso Troise - Vico Troise, ang. C.so V. Emanuele, Napoli",
-          "gara": "794",
-          "stato": "pending",
-          "logo_casa": "assets/loghi/asi/squadra-147.webp",
-          "logo_trasferta": "assets/loghi/asi/squadra-152.webp"
         },
         {
           "fonte": "asi",
@@ -5687,6 +5669,24 @@
           "campionato_id": "asi-open-misto-elite",
           "campionato": "Open Misto Élite - Girone Unico",
           "girone": "Open Misto Élite - Girone Unico",
+          "giornata": "1",
+          "data": "2027-02-19 21:00",
+          "casa": "Smile Team",
+          "trasferta": "Volley Mugnano Flame",
+          "risultato": "",
+          "parziali": "",
+          "palestra": "SMS \"M. Schipa\"",
+          "indirizzo": "Plesso Troise - Vico Troise, ang. C.so V. Emanuele, Napoli",
+          "gara": "794",
+          "stato": "pending",
+          "logo_casa": "assets/loghi/asi/squadra-147.webp",
+          "logo_trasferta": "assets/loghi/asi/squadra-152.webp"
+        },
+        {
+          "fonte": "asi",
+          "campionato_id": "asi-open-misto-elite",
+          "campionato": "Open Misto Élite - Girone Unico",
+          "girone": "Open Misto Élite - Girone Unico",
           "giornata": "15",
           "data": "2027-02-21 17:00",
           "casa": "Libertas Sorrento",
@@ -6561,6 +6561,17 @@
           "ps": 233
         },
         {
+          "squadra": "Oplontis",
+          "punti": 6,
+          "pg": 5,
+          "pv": 2,
+          "pp": 3,
+          "sf": 9,
+          "ss": 9,
+          "pf": 391,
+          "ps": 390
+        },
+        {
           "squadra": "Smile Team",
           "punti": 6,
           "pg": 4,
@@ -6570,17 +6581,6 @@
           "ss": 8,
           "pf": 321,
           "ps": 341
-        },
-        {
-          "squadra": "Oplontis",
-          "punti": 3,
-          "pg": 4,
-          "pv": 1,
-          "pp": 3,
-          "sf": 6,
-          "ss": 9,
-          "pf": 316,
-          "ps": 332
         },
         {
           "squadra": "Volley Mugnano Flame",
@@ -6605,6 +6605,17 @@
           "ps": 281
         },
         {
+          "squadra": "ASD Astrovolley",
+          "punti": 0,
+          "pg": 5,
+          "pv": 0,
+          "pp": 5,
+          "sf": 0,
+          "ss": 15,
+          "pf": 253,
+          "ps": 375
+        },
+        {
           "squadra": "Ziosta Suri Sport",
           "punti": 0,
           "pg": 4,
@@ -6613,17 +6624,6 @@
           "sf": 0,
           "ss": 12,
           "pf": 202,
-          "ps": 300
-        },
-        {
-          "squadra": "ASD Astrovolley",
-          "punti": 0,
-          "pg": 4,
-          "pv": 0,
-          "pp": 4,
-          "sf": 0,
-          "ss": 12,
-          "pf": 195,
           "ps": 300
         }
       ]
