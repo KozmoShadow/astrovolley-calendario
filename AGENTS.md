@@ -96,6 +96,30 @@ che non ha ancora il file.
 Sola lettura, si apre dal logo in testata. Mostra le card dei mesi e, dentro un mese,
 le partite con refertisti e addetti all'arbitro.
 
+### Settimane e messaggio ai refertisti
+Dentro un mese le partite sono raggruppate in settimane lunedi-domenica
+(`site/dirigenza/settimane.js`), ognuna con un bottone che prepara il messaggio da
+mandare su WhatsApp per chiedere le conferme.
+
+- **Una settimana = un blocco = un messaggio.** La settimana non si taglia al mese:
+  quella a cavallo si mostra per intero nel mese in cui cade la **maggior parte delle
+  sue partite** (`meseDellaSettimana()`), a parita' in quello della prima. Cosi' nessuna
+  partita cambia mese e nessun messaggio si spezza in due. Il mese che riceve la coda
+  mostra una riga "il 2 gennaio e' nella settimana 4 di dicembre" con il link: senza,
+  sembra che quelle partite siano sparite.
+- **Numerazione** progressiva fra le settimane che hanno partite: se una settimana e'
+  vuota il numero non salta (dicembre fa 1, 2, 3, 4, non 1, 2, 3, 5).
+- **Messaggio**: una sezione per refertista in ordine alfabetico, con data, ora e
+  palestra, il `@nome` sotto le sue partite e in fondo "Da coprire" per quelle senza
+  refertista. Restano fuori trasferte e partite annullate.
+- **Card "Questa settimana"** in cima all'elenco dei mesi: la settimana di oggi, o la
+  prima con partite se quella di oggi e' vuota.
+- **Link a una settimana**: cliccando l'intervallo si apre il mese e si salta a quella
+  settimana, che si accende per due secondi. L'indirizzo porta il lunedi'
+  (`?mese=2026-12&settimana=2026-12-07`), quindi il link si puo' mandare a qualcuno.
+- `scripts/verifica.mjs` controlla i confini della settimana, il mese di appartenenza e
+  il testo del messaggio: sono le due cose che si rompono in silenzio.
+
 I turni si leggono da un **Google Sheet pubblico** (configurato in
 `dirigenza.json` → `foglio_turni.id`): chi li assegna scrive nel foglio e il sito li
 vede al reload, senza commit. `site/data/turni.json` resta come **riserva**: se il

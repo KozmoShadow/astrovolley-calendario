@@ -12,6 +12,10 @@ import {
   escapeHtml, escapeAttr, parseDate, fmtTime, fmtShortDay, fmtDataLunga,
   MESI_LUNGHI, impronta, titolaNome, chiavePartita,
 } from "../comune.js";
+import {
+  settimanaDi, chiaveSettimana, meseDellaSettimana, giorniSettimana,
+  messaggioSettimana, linkWhatsApp,
+} from "./settimane.js";
 
 const DATA_URL = "../data/schedule.json";
 const CONFIG_URL = "../data/dirigenza.json";
@@ -28,6 +32,7 @@ const state = {
   origineTurni: "file", // foglio | file
   filtro: "casa", // casa | tutte
   mese: "", // "" = elenco dei mesi
+  settimana: "", // settimana da raggiungere dentro il mese ("" = in cima)
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -373,6 +378,7 @@ function renderMesi() {
     return;
   }
   empty.hidden = true;
+  renderSettimanaCorrente(rows);
 
   const perMese = new Map();
   for (const m of rows) {
@@ -465,48 +471,246 @@ function rigaPartita(m) {
     </article>`;
 }
 
+/**
+ * Settimane con almeno una partita, in ordine di calendario, numerate dentro il
+ * mese del loro lunedi'.
+ *
+ * Una settimana che scavalca il mese resta una settimana sola: la trovi nel
+ * mese in cui comincia, per intero, con le partite che cadono anche nell'altro.
+ * Il numero e' progressivo fra le settimane che hanno partite, cosi' non ci sono
+ * buchi quando una settimana e' vuota (a dicembre 21-27 non si gioca, ma la
+ * successiva resta la 4, non la 5).
+ */
+function settimaneNumerate(partite) {
+  const perChiave = new Map();
+  for (const m of partite) {
+    const s = settimanaDi(m.data);
+    if (!s) continue;
+    const k = chiaveSettimana(s);
+    if (!perChiave.has(k)) perChiave.set(k, { settimana: s, partite: [] });
+    perChiave.get(k).partite.push(m);
+  }
+  const contatori = new Map();
+  return [...perChiave.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([chiave, voce]) => {
+      const mese = meseDellaSettimana(voce.partite);
+      const numero = (contatori.get(mese) || 0) + 1;
+      contatori.set(mese, numero);
+      return { chiave, numero, mese, settimana: voce.settimana, partite: voce.partite };
+    });
+}
+
+/**
+ * Le partite che hanno un referto da confermare: niente trasferte (il referto
+ * non lo curiamo noi) e niente partite annullate.
+ */
+function vociMessaggio(partite) {
+  return partite
+    .filter((m) => inCasa(m) && (m.stato || "") !== "cancelled")
+    .map((m) => ({
+      data: m.data,
+      casa: m.casa,
+      trasferta: m.trasferta,
+      palestra: m.palestra || m.impianto || "",
+      refertisti: turniDi(m._key).refertisti,
+    }));
+}
+
+const ICONA_WHATSAPP =
+  `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">` +
+  `<path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3c-.2.2-.8.8-.8 2s.8 2.3 1 2.5a9 9 0 0 0 3.5 3.1c1.5.6 1.8.5 2.2.5.4 0 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3Z"/></svg>`;
+
+/**
+ * Conta la settimana e prepara il bottone WhatsApp.
+ *
+ * Se la settimana non ha partite da confermare il bottone non compare: un
+ * messaggio vuoto non serve a nessuno.
+ */
+function contaSettimana(voce) {
+  const voci = vociMessaggio(voce.partite);
+  const scoperte = voci.filter((v) => !v.refertisti.length).length;
+  const link = voci.length
+    ? `<a class="dir-wa" href="${escapeAttr(
+        linkWhatsApp(messaggioSettimana(voci, { settimana: voce.settimana, numero: voce.numero }))
+      )}" target="_blank" rel="noopener" title="Apre WhatsApp con il messaggio gia' scritto">${ICONA_WHATSAPP}WhatsApp</a>`
+    : "";
+  return { voci, scoperte, link };
+}
+
+function testoConteggio(voci, scoperte) {
+  if (!voci.length) return "solo trasferte";
+  return [`${voci.length} da confermare`, scoperte ? `${scoperte} senza refertista` : ""]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+/** Riga di apertura della settimana dentro il mese. */
+function intestazioneSettimana(voce) {
+  const { voci, scoperte, link } = contaSettimana(voce);
+  const conta = testoConteggio(voci, scoperte);
+  return `
+    <div class="dir-sett" data-settimana="${escapeAttr(voce.chiave)}">
+      <h3 class="dir-sett-tit">Settimana ${voce.numero}
+        <span class="dir-sett-giorni">${escapeHtml(giorniSettimana(voce.settimana))}</span>
+      </h3>
+      <span class="dir-sett-conta${scoperte ? " dir-sett-scoperte" : ""}">${escapeHtml(conta)}</span>
+      ${link}
+    </div>`;
+}
+
+/** "il 2 aprile", "il 1 e 2 gennaio", "dal 1 al 3 gennaio" */
+function giorniNelMese(partite, mese) {
+  const giorni = partite
+    .filter((m) => meseDi(m) === mese)
+    .map((m) => Number(m.data.slice(8, 10)))
+    .sort((a, b) => a - b);
+  const nome = MESI_LUNGHI[Number(mese.slice(5, 7)) - 1].toLowerCase();
+  if (giorni.length === 1) return `il ${giorni[0]} ${nome}`;
+  if (giorni.length === 2) return `il ${giorni[0]} e ${giorni[1]} ${nome}`;
+  return `dal ${giorni[0]} al ${giorni[giorni.length - 1]} ${nome}`;
+}
+
 function renderMese() {
-  const rows = partiteFiltrate().filter((m) => meseDi(m) === state.mese);
+  const tutte = partiteFiltrate();
+  const delMese = tutte.filter((m) => meseDi(m) === state.mese);
+  const settimane = settimaneNumerate(tutte);
+  const mie = settimane.filter((s) => s.mese === state.mese);
+
   const lista = $("#mese-lista");
   $("#mese-titolo").textContent = nomeMese(state.mese);
-  $("#mese-sub").textContent =
-    `${rows.length} ${rows.length === 1 ? "partita" : "partite"} · ` +
-    (state.filtro === "casa" ? "solo in casa" : "tutte");
 
-  if (!rows.length) {
+  if (!mie.length) {
+    $("#mese-sub").textContent =
+      `${delMese.length} ${delMese.length === 1 ? "partita" : "partite"} · ` +
+      (state.filtro === "casa" ? "solo in casa" : "tutte");
     lista.innerHTML = `<p class="dir-empty">Nessuna partita in questo mese.</p>`;
     return;
   }
 
-  const perGiorno = new Map();
-  for (const m of rows) {
-    const g = (m.data || "").slice(0, 10);
-    if (!perGiorno.has(g)) perGiorno.set(g, []);
-    perGiorno.get(g).push(m);
+  // Una settimana che scavalca il mese porta qui anche le partite del mese
+  // dopo: il conteggio lo dice, altrimenti sembrano partite in piu'.
+  const fuoriMese = mie.flatMap((s) => s.partite.filter((m) => meseDi(m) !== state.mese));
+  const meseDopo = fuoriMese.length
+    ? MESI_LUNGHI[Number(fuoriMese[0].data.slice(5, 7)) - 1].toLowerCase()
+    : "";
+  const sub =
+    `${delMese.length} ${delMese.length === 1 ? "partita" : "partite"}` +
+    (fuoriMese.length ? ` · ${fuoriMese.length} a ${meseDopo}` : "") +
+    " · " +
+    (state.filtro === "casa" ? "solo in casa" : "tutte");
+
+  // Le settimane che sono cominciate il mese prima finiscono qui: senza una
+  // riga che lo dice, sembra che quelle partite siano sparite dal mese.
+  const inArrivo = settimane.filter(
+    (s) => s.mese !== state.mese && s.partite.some((m) => meseDi(m) === state.mese)
+  );
+  const note = inArrivo
+    .map(
+      (s) => `
+      <p class="dir-nota-mese">
+        ${escapeHtml(giorniNelMese(s.partite, state.mese))} ${
+          s.partite.filter((m) => meseDi(m) === state.mese).length === 1 ? "e'" : "sono"
+        } nella settimana ${s.numero} di ${nomeMese(s.mese).split(" ")[0].toLowerCase()}
+        <button class="dir-nota-link" type="button" data-mese="${escapeAttr(s.mese)}" data-settimana="${escapeAttr(
+          s.chiave
+        )}">apri ${escapeHtml(
+          nomeMese(s.mese).split(" ")[0].toLowerCase()
+        )} →</button>
+      </p>`
+    )
+    .join("");
+
+  $("#mese-sub").textContent = sub;
+  lista.innerHTML =
+    note +
+    mie
+      .map((voce) => intestazioneSettimana(voce) + voce.partite.map(rigaPartita).join(""))
+      .join("");
+}
+
+/**
+ * Card in cima all'elenco dei mesi: la settimana in corso, senza dover cercare
+ * il mese giusto. Se la settimana di oggi non ha partite (o la stagione non e'
+ * ancora cominciata) si passa alla prima successiva.
+ */
+function renderSettimanaCorrente(tutte) {
+  const box = $("#settimana-corrente");
+  const settimane = settimaneNumerate(tutte);
+  const oggi = new Date();
+  const due = (n) => String(n).padStart(2, "0");
+  const chiaveOggi = chiaveSettimana(
+    settimanaDi(`${oggi.getFullYear()}-${due(oggi.getMonth() + 1)}-${due(oggi.getDate())}`)
+  );
+
+  let voce = settimane.find((s) => s.chiave === chiaveOggi);
+  let etichetta = "Questa settimana";
+  if (!voce) {
+    voce = settimane.find((s) => s.chiave > chiaveOggi);
+    etichetta = "Prossima settimana";
+  }
+  if (!voce) {
+    box.hidden = true;
+    box.innerHTML = "";
+    return;
   }
 
-  lista.innerHTML = [...perGiorno.entries()]
-    .map(([, partite]) => partite.map(rigaPartita).join(""))
-    .join("");
+  const { voci, scoperte, link } = contaSettimana(voce);
+  box.hidden = false;
+  box.innerHTML = `
+    <div class="dir-sc-testo">
+      <span class="dir-sc-eti">${etichetta}</span>
+      <button class="dir-sc-range" type="button" data-mese="${escapeAttr(
+        voce.mese
+      )}" data-settimana="${escapeAttr(voce.chiave)}">${escapeHtml(
+        giorniSettimana(voce.settimana)
+      )}</button>
+      <span class="dir-sc-conta${scoperte ? " dir-sett-scoperte" : ""}">${escapeHtml(
+        testoConteggio(voci, scoperte)
+      )}</span>
+    </div>
+    ${link}`;
 }
 
 // ------------------------------------------------------------------ navigazione
 
 function mostraMesi() {
   state.mese = "";
+  state.settimana = "";
   $("#mese-view").hidden = true;
   $("#mesi-view").hidden = false;
   renderMesi();
   syncUrl();
 }
 
-function apriMese(chiave) {
+function apriMese(chiave, settimana = "") {
   state.mese = chiave;
+  state.settimana = settimana;
   $("#mesi-view").hidden = true;
   $("#mese-view").hidden = false;
   renderMese();
   syncUrl();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (settimana) vaiAllaSettimana(settimana);
+  else window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/**
+ * Porta la vista sulla settimana indicata e la accende per un attimo.
+ *
+ * Senza l'accensione non si capisce se il salto e' avvenuto: la riga della
+ * settimana e' piccola e in mezzo a tante partite si perde.
+ */
+function vaiAllaSettimana(chiave) {
+  const riga = document.querySelector(`.dir-sett[data-settimana="${CSS.escape(chiave)}"]`);
+  if (!riga) return;
+  // Sedici pixel di aria sopra la riga: appiccicata al bordo sembra tagliata.
+  const alto = riga.getBoundingClientRect().top + window.scrollY - 16;
+  window.scrollTo({ top: Math.max(0, alto), behavior: "smooth" });
+  // La classe va tolta e rimessa dopo un frame, altrimenti cliccando due volte
+  // di fila l'animazione non riparte.
+  riga.classList.remove("dir-sett-accesa");
+  requestAnimationFrame(() => riga.classList.add("dir-sett-accesa"));
+  setTimeout(() => riga.classList.remove("dir-sett-accesa"), 2000);
 }
 
 function setFiltro(filtro) {
@@ -523,6 +727,7 @@ function syncUrl(opts = {}) {
   const params = new URLSearchParams();
   if (state.filtro !== "casa") params.set("filtro", state.filtro);
   if (state.mese) params.set("mese", state.mese);
+  if (state.settimana) params.set("settimana", state.settimana);
   const qs = params.toString();
   const url = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
   if (url === `${window.location.pathname}${window.location.search}`) return;
@@ -534,6 +739,7 @@ function leggiUrl() {
   const p = new URLSearchParams(window.location.search);
   state.filtro = p.get("filtro") === "tutte" ? "tutte" : "casa";
   state.mese = /^\d{4}-\d{2}$/.test(p.get("mese") || "") ? p.get("mese") : "";
+  state.settimana = /^\d{4}-\d{2}-\d{2}$/.test(p.get("settimana") || "") ? p.get("settimana") : "";
   $("#filtro-casa").setAttribute("aria-pressed", String(state.filtro === "casa"));
   $("#filtro-tutte").setAttribute("aria-pressed", String(state.filtro === "tutte"));
 }
@@ -542,13 +748,15 @@ function bind() {
   $("#filtro-casa").addEventListener("click", () => setFiltro("casa"));
   $("#filtro-tutte").addEventListener("click", () => setFiltro("tutte"));
   $("#torna-mesi").addEventListener("click", mostraMesi);
-  $("#mesi-grid").addEventListener("click", (e) => {
-    const card = e.target.closest("[data-mese]");
-    if (card) apriMese(card.dataset.mese);
-  });
+  for (const sel of ["#mesi-grid", "#mese-lista", "#settimana-corrente"]) {
+    $(sel).addEventListener("click", (e) => {
+      const card = e.target.closest("[data-mese]");
+      if (card) apriMese(card.dataset.mese, card.dataset.settimana || "");
+    });
+  }
   window.addEventListener("popstate", () => {
     leggiUrl();
-    if (state.mese) apriMese(state.mese);
+    if (state.mese) apriMese(state.mese, state.settimana);
     else mostraMesi();
   });
 }
@@ -677,7 +885,7 @@ async function init() {
     aggiornaNotaTurni();
     if (orfani.length) mostraTurniOrfani(orfani);
 
-    if (state.mese) apriMese(state.mese);
+    if (state.mese) apriMese(state.mese, state.settimana);
     else mostraMesi();
   } catch (err) {
     $("#dir-empty").hidden = false;

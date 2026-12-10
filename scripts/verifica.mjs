@@ -10,6 +10,10 @@
 
 import { impronta, chiavePartita, titolaNome } from "../site/comune.js";
 import { PALESTRE } from "../site/prenota/palestre.js";
+import {
+  settimanaDi, meseDellaSettimana, giorniSettimana, titoloSettimana,
+  messaggioSettimana, linkWhatsApp,
+} from "../site/dirigenza/settimane.js";
 
 let falliti = 0;
 
@@ -89,6 +93,128 @@ verifica(
   "titolaNome() rende leggibili i nomi scritti in maiuscolo",
   nomiSbagliati.length === 0,
   nomiSbagliati.map(([i, a]) => `${JSON.stringify(i)} -> ${JSON.stringify(titolaNome(i))}, atteso ${JSON.stringify(a)}`).join("\n     ")
+);
+
+// ---------------------------------------------------------------- settimane
+
+// La settimana e' lunedi-domenica e non si taglia al mese: quella a cavallo
+// resta una sola, altrimenti il messaggio ai refertisti si spezza in due.
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+const SETTIMANE = [
+  ["2027-01-09 18:00", "2027-01-04", "2027-01-10"],
+  ["2027-01-04 19:00", "2027-01-04", "2027-01-10"],
+  ["2027-01-10 18:00", "2027-01-04", "2027-01-10"],
+  ["2026-12-30 19:30", "2026-12-28", "2027-01-03"],
+  ["2027-01-02 18:00", "2026-12-28", "2027-01-03"],
+  ["2027-04-02 21:30", "2027-03-29", "2027-04-04"],
+];
+const settimaneSbagliate = SETTIMANE.filter(([data, lunedi, domenica]) => {
+  const s = settimanaDi(data);
+  return !s || iso(s.inizio) !== lunedi || iso(s.fine) !== domenica;
+});
+verifica(
+  "settimanaDi() va da lunedi a domenica senza tagliarla al mese",
+  settimaneSbagliate.length === 0,
+  settimaneSbagliate
+    .map(([data, lunedi, domenica]) => {
+      const s = settimanaDi(data);
+      return s
+        ? `${data}: letto ${iso(s.inizio)}-${iso(s.fine)}, atteso ${lunedi}-${domenica}`
+        : `${data}: non letta`;
+    })
+    .join("\n     ")
+);
+
+// La settimana a cavallo sta nel mese dove si gioca di piu': cosi' una partita
+// non emigra nel mese accanto e la settimana resta una sola.
+const CAVALLO = [
+  [[{ data: "2027-04-02 21:30" }], "2027-04"],
+  [[{ data: "2026-12-30 19:30" }], "2026-12"],
+  [[{ data: "2026-12-30 19:30" }, { data: "2027-01-02 18:00" }], "2026-12"],
+  [
+    [{ data: "2026-12-29 19:30" }, { data: "2027-01-02 18:00" }, { data: "2027-01-03 18:00" }],
+    "2027-01",
+  ],
+];
+const cavalloSbagliati = CAVALLO.filter(([partite, atteso]) => meseDellaSettimana(partite) !== atteso);
+verifica(
+  "la settimana a cavallo sta nel mese con piu' partite",
+  cavalloSbagliati.length === 0,
+  cavalloSbagliati
+    .map(
+      ([partite, atteso]) =>
+        `${partite.map((p) => p.data).join(" + ")}: letto ${meseDellaSettimana(partite)}, atteso ${atteso}`
+    )
+    .join("\n     ")
+);
+
+const GIORNI = [
+  ["2027-01-09 18:00", "4–10 gennaio"],
+  ["2027-04-02 21:30", "29 mar – 4 apr"],
+  ["2026-12-30 19:30", "28 dic 2026 – 3 gen 2027"],
+];
+const giorniSbagliati = GIORNI.filter(([data, atteso]) => giorniSettimana(settimanaDi(data)) !== atteso);
+verifica(
+  "giorniSettimana() scrive l'intervallo, anche a cavallo di mese e anno",
+  giorniSbagliati.length === 0,
+  giorniSbagliati
+    .map(([data, atteso]) => `${data}: letto ${giorniSettimana(settimanaDi(data))}, atteso ${atteso}`)
+    .join("\n     ")
+);
+
+verifica(
+  "titoloSettimana() mette il numero davanti all'intervallo",
+  titoloSettimana(settimanaDi("2027-01-09 18:00"), 2) === "Settimana 2 · 4–10 gennaio",
+  titoloSettimana(settimanaDi("2027-01-09 18:00"), 2)
+);
+
+const PARTITE = [
+  { data: "2027-01-08 19:00", casa: "ASD Astrovolley", trasferta: "Flat Sport", palestra: "Palasport Palavellero", refertisti: ["Francesco Ferro"] },
+  { data: "2027-01-09 18:00", casa: "ASD Astrovolley", trasferta: "L'Impronta Andromeda", palestra: "Liceo Scientifico", refertisti: ["Francesco Ferro", "Antonio Liguoro"] },
+  { data: "2027-01-10 18:00", casa: "ASD Astrovolley", trasferta: "Volley Meta", palestra: "IC Custra", refertisti: [] },
+];
+const messaggio = messaggioSettimana(PARTITE);
+
+verifica(
+  "messaggioSettimana() raggruppa per refertista, non per partita",
+  messaggio.includes("*Francesco Ferro* · 2 partite") &&
+    messaggio.includes("*Antonio Liguoro*") &&
+    messaggio.indexOf("*Antonio Liguoro*") < messaggio.indexOf("*Francesco Ferro*"),
+  messaggio
+);
+
+verifica(
+  "messaggioSettimana() mette il @nome sotto le partite di quella persona",
+  /@Antonio Liguoro\n\n\*Francesco Ferro\*/.test(messaggio),
+  messaggio
+);
+
+verifica(
+  "messaggioSettimana() elenca le partite scoperte a parte",
+  messaggio.includes("*Da coprire*") &&
+    messaggio.lastIndexOf("Volley Meta") > messaggio.indexOf("*Da coprire*"),
+  messaggio
+);
+
+verifica(
+  "messaggioSettimana() scrive data, ora e palestra",
+  messaggio.includes("ven 08 gen · 19:00 · Palasport Palavellero") &&
+    messaggio.includes("sab 09 gen · 18:00 · Liceo Scientifico"),
+  messaggio
+);
+
+verifica(
+  "messaggioSettimana() intitola con numero e giorni quando il numero c'e'",
+  messaggioSettimana(PARTITE, { numero: 2 }).startsWith("*Settimana 2 · 4–10 gennaio*"),
+  messaggioSettimana(PARTITE, { numero: 2 }).split("\n")[0]
+);
+
+verifica(
+  "linkWhatsApp() codifica il testo nel parametro text",
+  linkWhatsApp("ciao a tutti").startsWith("https://wa.me/?text=") &&
+    linkWhatsApp("a b&c").endsWith(encodeURIComponent("a b&c")),
+  linkWhatsApp("a b&c")
 );
 
 console.log(falliti ? `\n${falliti} controlli falliti` : "\ntutti i controlli superati");
