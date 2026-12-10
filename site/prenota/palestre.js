@@ -108,7 +108,7 @@ export const PALESTRE = {
   "2026-12-30 11:00|flat sport|vico equense": "PALASPORT PALAVELIERO",
   "2026-12-30 20:45|ziosta suri sport|asd astrovolley": "IC 72 \"Palasciano\"",
   "2026-12-30 21:00|smile team|libertas sorrento": "SMS \"M. Schipa\"",
-  "2027-01-03 21:00|volley meta|volley mugnano thunder": "Tendostruttura \"Carlo Sassi\"",
+  "2027-01-03 16:30|volley meta|volley mugnano thunder": "Tendostruttura \"Carlo Sassi\"",
   "2027-01-04 21:30|oplontis|volley pimonte": "Palestra \"Catello Scala\"",
   "2027-01-04 22:00|la fenice|volley mugnano flame": "Palasport Fuorigrotta",
   "2027-01-05 20:00|volley word|minerva medica flyer": "PALESTRA ITAS V. EMANUELE II - CAMPO PICCOLO",

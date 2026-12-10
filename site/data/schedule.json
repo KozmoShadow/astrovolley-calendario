@@ -1,7 +1,7 @@
 {
   "societa": "ASD ASTROVOLLEY",
   "stagione": "2026/27",
-  "generato_il": "2026-12-10T06:30:19+00:00",
+  "generato_il": "2026-12-10T12:41:22+00:00",
   "fonte_primaria": "fipav_napoli",
   "live": {
     "base_url": "https://www.fipavnapoli.it",
@@ -4914,7 +4914,7 @@
           "campionato": "Open Misto Élite - Girone Unico",
           "girone": "Open Misto Élite - Girone Unico",
           "giornata": "8",
-          "data": "2027-01-03 21:00",
+          "data": "2027-01-03 16:30",
           "casa": "Volley Meta",
           "trasferta": "Volley Mugnano Thunder",
           "risultato": "",
