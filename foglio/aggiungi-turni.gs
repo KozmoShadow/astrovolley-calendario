@@ -21,6 +21,15 @@
  * Installazione e uso: vedi foglio/README.md
  */
 
+// ATTENZIONE: in questo progetto Apps Script c'e' anche prenotazioni.gs (il
+// backend della pagina prenota) e i due file condividono lo stesso spazio di
+// nomi. Chi viene caricato dopo vince, e in ordine alfabetico prenotazioni.gs
+// viene dopo: le sue impronta(), chiavePartita(), dataInTesto() e apriFoglio()
+// sono quelle che girano anche qui. Oggi sono identiche, ma un nome nuovo va
+// scelto diverso dai suoi. trovaRigaTurni() si chiama cosi' perche' la' dentro
+// esiste gia' trovaRiga(), con un'altra firma: usare quel nome qui faceva
+// esplodere il riordino con "Cannot read properties of undefined".
+
 // Nomi dei tab. Se nel foglio si chiamano diversamente, cambiali qui.
 var TAB_PARTITE = "Partite";
 var TAB_TURNI = "Turni";
@@ -229,7 +238,7 @@ function componiRiga(voce, valori, turni, larghezza) {
  * Cerca nel tab Turni la riga con quella chiave e ne restituisce data/casa/
  * trasferta originali, per poter ricomporre un turno rimasto orfano.
  */
-function trovaRiga(turni, chiave) {
+function trovaRigaTurni(turni, chiave) {
   for (var i = 0; i < turni.righe.length; i++) {
     var r = turni.righe[i];
     var d = dataInTesto(r[turni.iData]);
@@ -390,7 +399,7 @@ function ricostruisci(partite, turni, nomi, larghezza) {
   var orfani = 0;
   for (var k2 in nomi) {
     if (!Object.prototype.hasOwnProperty.call(nomi, k2) || usate[k2]) continue;
-    var origine = trovaRiga(turni, k2);
+    var origine = trovaRigaTurni(turni, k2);
     if (!origine) continue;
     righe.push(componiRiga(origine, nomi[k2], turni, larghezza));
     orfani++;
