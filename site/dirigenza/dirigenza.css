@@ -384,3 +384,183 @@
   font-size: 11.5px;
   color: var(--muted);
 }
+
+/* ------------------------------------------------------------- settimane */
+
+/* Riga di apertura della settimana: numero, giorni, quante partite e il
+   bottone che prepara il messaggio da mandare ai refertisti. */
+.dir-sett {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+}
+
+.mese-lista > .dir-sett:first-child { margin-top: 0; }
+
+.dir-sett-tit {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.dir-sett-giorni {
+  margin-left: 7px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.dir-sett-conta {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.dir-sett-scoperte { color: var(--loss); }
+
+.dir-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, #25d366 45%, var(--line));
+  background: color-mix(in srgb, #25d366 14%, var(--surface-2));
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.dir-wa:hover,
+.dir-wa:focus-visible {
+  background: color-mix(in srgb, #25d366 26%, var(--surface-2));
+  border-color: #25d366;
+  transform: translateY(-1px);
+}
+
+.dir-wa svg { flex: none; }
+
+/* Su schermo stretto il titolo prende la riga intera e il conteggio resta
+   accanto al bottone: tre elementi in fila non ci stanno. */
+@media (max-width: 560px) {
+  .dir-sett { gap: 6px 8px; }
+  .dir-sett-tit { width: 100%; }
+  .dir-sett-conta { margin-left: 0; }
+  .dir-wa { margin-left: auto; }
+}
+
+/* ---------------------------------------------- settimana in corso (in cima) */
+
+.dir-sc {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--accent) 22%, var(--surface-2)) 0%,
+    var(--surface) 62%
+  );
+  box-shadow: var(--shadow);
+}
+
+.dir-sc-testo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.dir-sc-eti {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.dir-sc-range {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline dotted color-mix(in srgb, var(--accent-soft) 70%, transparent);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.dir-sc-range:hover,
+.dir-sc-range:focus-visible { color: var(--accent-soft); }
+
+.dir-sc-conta { font-size: 12.5px; color: var(--muted); }
+
+.dir-sc .dir-wa { margin-left: auto; }
+
+/* ------------------------------------------------- settimana a cavallo */
+
+/* La riga che spiega dove sono finite le partite del mese prima: senza,
+   sembrano sparite. */
+.dir-nota-mese {
+  margin: 0 0 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.dir-nota-link {
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-soft);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dir-nota-link:hover { color: var(--text); }
+
+@media (max-width: 560px) {
+  .dir-sc .dir-wa { margin-left: 0; }
+}
+
+/* Settimana raggiunta da un link: si accende per un attimo, altrimenti il salto
+   non si nota e sembra che non sia successo niente. */
+.dir-sett-accesa {
+  margin-left: -12px;
+  margin-right: -12px;
+  padding-left: 12px;
+  padding-right: 12px;
+  border-radius: 12px;
+  animation: settimana-accesa 1.8s ease-out;
+}
+
+@keyframes settimana-accesa {
+  0% { background: color-mix(in srgb, var(--accent) 34%, transparent); }
+  70% { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  100% { background: transparent; }
+}
