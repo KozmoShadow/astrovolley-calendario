@@ -8,7 +8,7 @@
 // E' gia' successo: le chiavi delle palestre venivano scritte senza togliere gli
 // accenti e lette togliendoli, e 30 partite perdevano la palestra in silenzio.
 
-import { impronta, chiavePartita, titolaNome } from "../site/comune.js";
+import { impronta, chiavePartita, titolaNome, idMatch } from "../site/comune.js";
 import { PALESTRE } from "../site/prenota/palestre.js";
 import {
   settimanaDi, meseDellaSettimana, giorniSettimana, titoloSettimana,
@@ -355,6 +355,94 @@ verifica(
   "manifest.json chiede di riusare la finestra gia' aperta per i link",
   (manifest.launch_handler?.client_mode || []).includes("navigate-existing"),
   JSON.stringify(manifest.launch_handler)
+);
+
+// ------------------------------------------- anteprime delle partite
+// Una pagina e un'immagine per partita servono a WhatsApp per mostrare la
+// card con i loghi: i crawler non eseguono JavaScript, quindi l'immagine deve
+// esistere come file. Gli id si ricalcolano qui con la stessa funzione del
+// sito (idMatch) e si confrontano con le cartelle generate da
+// scripts/anteprime.py: se le due implementazioni divergono, il link
+// condiviso apre una pagina che rimanda a una partita inesistente, e nessuno
+// se ne accorge finche' qualcuno non clicca.
+
+const dati = JSON.parse(await leggi("data/schedule.json"));
+const configSquadre = JSON.parse(await leggi("data/squadre.json"));
+const elencoAnteprime = (await esiste("data/anteprime.json"))
+  ? JSON.parse(await leggi("data/anteprime.json"))
+  : { partite: [] };
+
+function partitaDelClub(m, comp, squadra) {
+  const nomi = (squadra.nomi || []).map(impronta);
+  if (!nomi.includes(impronta(m.casa)) && !nomi.includes(impronta(m.trasferta))) return false;
+  if (!squadra.campionato) return true;
+  return impronta(comp.titolo || "").includes(impronta(squadra.campionato));
+}
+
+const nostre = [];
+for (const comp of dati.competitions || []) {
+  for (const m of comp.matches || []) {
+    if ((configSquadre.squadre || []).some((s) => partitaDelClub(m, comp, s))) nostre.push([m, comp]);
+  }
+}
+
+const idCalcolati = nostre.map(([m, comp]) => idMatch(m, comp));
+const idDoppi = idCalcolati.filter((id, i) => idCalcolati.indexOf(id) !== i);
+verifica(
+  "nessuna partita ha un id doppio (il link aprirebbe quella sbagliata)",
+  idDoppi.length === 0,
+  idDoppi.join(", ")
+);
+
+const anteprimeMancanti = [];
+const pagineRotte = [];
+for (const [m, comp] of nostre) {
+  const id = idMatch(m, comp);
+  const html = (await esiste(`partite/${id}/index.html`)) ? await leggi(`partite/${id}/index.html`) : "";
+  if (!html) {
+    anteprimeMancanti.push(`${id} ${m.casa}-${m.trasferta}`);
+    continue;
+  }
+  const campo = (nome) => {
+    const trovato = html.match(new RegExp(`property="og:${nome}" content="([^"]*)"`));
+    return trovato ? trovato[1] : "";
+  };
+  const immagine = campo("image");
+  const relativa = immagine.replace(BASE_PUBBLICA, "");
+  if (
+    !campo("title") ||
+    !immagine.startsWith("https://") ||
+    !html.includes(`?partita=${id}`) ||
+    !(await esiste(relativa))
+  ) {
+    pagineRotte.push(`${id}: ${immagine || "og:image assente"}`);
+  }
+}
+verifica(
+  "ogni partita del club ha la sua pagina di anteprima",
+  anteprimeMancanti.length === 0,
+  `${anteprimeMancanti.length} mancanti: ${anteprimeMancanti.slice(0, 5).join(", ")}`
+);
+verifica(
+  "le pagine di anteprima hanno tag validi e immagine presente",
+  pagineRotte.length === 0,
+  pagineRotte.slice(0, 5).join(", ")
+);
+
+const elencate = new Set(elencoAnteprime.partite || []);
+const nonElencate = idCalcolati.filter((id) => !elencate.has(id));
+const inPiu = [...elencate].filter((id) => !idCalcolati.includes(id));
+verifica(
+  "data/anteprime.json elenca esattamente le partite con l'anteprima",
+  nonElencate.length === 0 && inPiu.length === 0,
+  `assenti ${nonElencate.length}, in piu' ${inPiu.length}`
+);
+
+const app = await leggi("app.js");
+verifica(
+  "il link condiviso usa la pagina di anteprima quando esiste",
+  /partite\/\$\{id\}\//.test(app) && /state\.anteprime\.has\(id\)/.test(app),
+  "senza questo il link resta ?partita= e l'anteprima non compare"
 );
 
 console.log(falliti ? `\n${falliti} controlli falliti` : "\ntutti i controlli superati");

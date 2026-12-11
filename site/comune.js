@@ -132,3 +132,26 @@ export function slugify(s) {
 export function chiavePartita(data, casa, trasferta) {
   return `${impronta(data)}|${impronta(casa)}|${impronta(trasferta)}`;
 }
+
+// Chiave della scheda partita: come chiavePartita() ma con i valori come sono
+// scritti nei dati, piu' il campionato. Da questa nasce l'id breve del link
+// condiviso (?partita=<id>) e il percorso dell'anteprima statica
+// (partite/<id>/). La stessa regola sta in scripts/anteprime.py: se cambia
+// qui va cambiata anche li', e scripts/verifica.mjs confronta le pagine
+// generate con gli id calcolati da questa funzione.
+export function chiaveMatch(m, comp) {
+  return [m.data, m.casa, m.trasferta, comp?.id || m.campionato || ""].join("|");
+}
+
+// Le partite non hanno un id nei dati: se ne ricava uno breve e stabile dalla
+// chiave. FNV-1a a 32 bit in base36: 5-7 caratteri, nessuna collisione sulle
+// 346 partite attuali. Deve restare identico tra generazioni diverse,
+// altrimenti i link gia' condivisi si rompono.
+export function idMatch(m, comp) {
+  let h = 0x811c9dc5;
+  for (const ch of new TextEncoder().encode(chiaveMatch(m, comp))) {
+    h ^= ch;
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36);
+}
