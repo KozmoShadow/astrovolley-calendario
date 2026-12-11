@@ -217,5 +217,102 @@ verifica(
   linkWhatsApp("a b&c")
 );
 
+// ---------------------------------------------------------------- PWA
+// Il service worker cita i file da mettere in cache uno per uno: se un nome
+// cambia e la lista no, il sito resta installabile ma senza quella parte
+// offline, e nessuno se ne accorge finche' non manca la rete.
+
+const site = new URL("../site/", import.meta.url);
+const leggi = (percorso) => fs.readFile(new URL(percorso, site), "utf8");
+const esiste = async (percorso) => {
+  try {
+    await fs.access(new URL(percorso, site));
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const manifest = JSON.parse(await leggi("manifest.json"));
+verifica(
+  "manifest.json ha i campi che servono per installare l'app",
+  ["name", "short_name", "start_url", "scope", "display", "theme_color", "icons"].every(
+    (campo) => manifest[campo] !== undefined
+  ),
+  JSON.stringify(Object.keys(manifest))
+);
+
+const icone = manifest.icons || [];
+const misure = icone.map((icona) => icona.sizes);
+verifica(
+  "manifest.json dichiara le icone 192, 512 e una maskable",
+  misure.includes("192x192") &&
+    misure.includes("512x512") &&
+    icone.some((icona) => (icona.purpose || "").includes("maskable")),
+  misure.join(", ")
+);
+
+const iconeMancanti = [];
+for (const icona of icone) {
+  if (!(await esiste(icona.src))) iconeMancanti.push(icona.src);
+}
+verifica(
+  "le icone del manifest esistono davvero",
+  iconeMancanti.length === 0,
+  iconeMancanti.join(", ")
+);
+
+const sw = await leggi("sw.js");
+verifica(
+  "sw.js numera le cache con VERSIONE",
+  /const VERSIONE = "/.test(sw) && /guscio-\$\{VERSIONE\}/.test(sw) && /dati-\$\{VERSIONE\}/.test(sw),
+  "senza versione le cache vecchie non vengono mai buttate"
+);
+
+const bloccoGuscio = sw.match(/const FILE_GUSCIO = \[([\s\S]*?)\];/);
+const fileGuscio = bloccoGuscio
+  ? [...bloccoGuscio[1].matchAll(/"([^"]+)"/g)].map((m) => m[1])
+  : [];
+verifica("sw.js ha la lista FILE_GUSCIO", fileGuscio.length >= 10, `${fileGuscio.length} file`);
+
+const guscioMancanti = [];
+for (const voce of fileGuscio) {
+  let relativo = voce.replace(/^\.\//, "");
+  if (relativo === "" || relativo.endsWith("/")) relativo += "index.html";
+  if (!(await esiste(relativo))) guscioMancanti.push(voce);
+}
+verifica(
+  "ogni file di FILE_GUSCIO esiste nel sito",
+  guscioMancanti.length === 0,
+  guscioMancanti.join(", ")
+);
+
+verifica(
+  "la pagina offline esiste ed e' quella citata dal service worker",
+  /const PAGINA_OFFLINE = "\.\/offline\.html"/.test(sw) && (await esiste("offline.html")),
+  "offline.html"
+);
+
+const pagine = ["index.html", "dirigenza/index.html", "prenota/index.html"];
+const senzaPwa = [];
+for (const pagina of pagine) {
+  const html = await leggi(pagina);
+  if (!/rel="manifest"/.test(html) || !/<script src="[^"]*pwa\.js" defer><\/script>/.test(html)) {
+    senzaPwa.push(pagina);
+  }
+}
+verifica(
+  "le tre pagine collegano manifest e pwa.js",
+  senzaPwa.length === 0,
+  senzaPwa.join(", ")
+);
+
+const pwa = await leggi("pwa.js");
+verifica(
+  "pwa.js registra sw.js partendo dal proprio percorso",
+  /document\.currentScript/.test(pwa) && /register\(new URL\("sw\.js", radice\)/.test(pwa),
+  "registrare con un percorso relativo alla pagina sbaglierebbe lo scope"
+);
+
 console.log(falliti ? `\n${falliti} controlli falliti` : "\ntutti i controlli superati");
 process.exit(falliti ? 1 : 0);
