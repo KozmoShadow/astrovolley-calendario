@@ -690,6 +690,38 @@ nessuna app da pubblicare: è lo stesso sito, con un service worker davanti.
   ricaricare: la home e `/dirigenza/` devono comparire, un indirizzo mai visto
   deve mostrare «Sei offline».
 
+## Anteprima delle singole partite (`scripts/anteprime.py`, `site/partite/`)
+Condividendo una partita, WhatsApp deve mostrare i due loghi, la data e l'ora.
+I crawler dei social non eseguono JavaScript e leggono solo l'HTML che trovano
+all'indirizzo: su un hosting statico serve **un file per partita**. Lo genera
+`scripts/anteprime.py`, che il workflow «Aggiorna calendario» lancia a ogni
+aggiornamento (Pillow e' gia' installato li' per i loghi).
+
+- **Cosa produce**: `site/partite/<id>/index.html` (tag `og:` della partita +
+  rimando a `../../?partita=<id>`), `site/partite/<id>/anteprima-<impronta>.jpg`
+  (card 1200×630) e `site/data/anteprime.json` (elenco degli id).
+- **`<id>` e' lo stesso di `idMatch()` in `site/comune.js`** (FNV-1a 32 bit in
+  base36 di `data|casa|trasferta|campionato`). Il calcolo esiste in due
+  linguaggi: se divergono, il link condiviso apre la partita sbagliata senza
+  dare errore. `scripts/verifica.mjs` ricalcola gli id con la funzione del sito
+  e li confronta con le cartelle generate, quindi il deploy si ferma prima di
+  pubblicare un disallineamento.
+- **Il nome dell'immagine contiene un'impronta** dei campi che finiscono nella
+  card: se cambia la data, cambia il nome e il browser non serve la vecchia.
+  Alzando `VERSIONE_IMMAGINE` si rigenerano tutte le card.
+- **Il pulsante di condivisione usa la pagina statica solo se l'id e' in
+  `data/anteprime.json`**; altrimenti torna a `?partita=<id>`. Serve per le
+  partite che arrivano dal vivo e non sono ancora nel calendario salvato: il
+  link funziona sempre, solo senza anteprima.
+- **Limite noto**: WhatsApp tiene in cache l'anteprima per indirizzo. Se una
+  partita viene rinviata, il link gia' condiviso mostra la vecchia data finche'
+  la cache non scade (giorni). L'indirizzo resta valido: si e' scelto di non
+  mettere l'impronta nel percorso, che avrebbe rotto i link gia' diffusi.
+- **Font**: `scripts/fonti/*.ttf` sono i due caratteri del sito ridotti ai soli
+  glifi usati (96 kB in tutto). Servono solo alla generazione, non al sito.
+- **Aggiungere una partita a mano** non serve: si rigenera tutto con
+  `python3 scripts/anteprime.py` dopo aver aggiornato il calendario.
+
 ## Convenzioni
 - Tutti i colori del sito stanno nel blocco `:root` in cima a `site/styles.css`.
 - L'esito delle partite (`esito-win`/`esito-loss` in `site/app.js`) si applica

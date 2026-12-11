@@ -57,12 +57,18 @@ jobs:
         # nel calendario, quindi va rigenerato ogni volta che cambia.
         run: python scripts/genera_palestre.py
 
+      - name: Rigenera le anteprime delle partite
+        # Una pagina e un'immagine per ogni partita nostra: servono a WhatsApp
+        # per mostrare la card con i loghi e la data. Vanno rifatte quando
+        # cambiano data, orario o palestra.
+        run: python scripts/anteprime.py
+
       - name: Commit se ci sono cambiamenti
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add site/data/schedule.json site/data/partite-casa.csv site/data/partite-altra-societa.json site/assets/loghi data/asi site/prenota/palestre.js
+          git add site/data/schedule.json site/data/partite-casa.csv site/data/partite-altra-societa.json site/assets/loghi data/asi site/prenota/palestre.js site/partite site/data/anteprime.json
           if git diff --cached --quiet; then
             echo "Nessun cambiamento."
           else

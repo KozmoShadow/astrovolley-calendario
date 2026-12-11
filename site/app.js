@@ -4,11 +4,13 @@ import {
   impronta, titolaNome, slugify,
   escapeHtml, escapeAttr, parseDate,
   fmtDay, fmtShortDay, fmtTime, MESI, MESI_BREVI,
+  chiaveMatch, idMatch,
 } from "./comune.js";
 
 const OUR_PATTERN = "astro";
 const DATA_URL = "data/schedule.json";
 const SQUADRE_URL = "data/squadre.json";
+const ANTEPRIME_URL = "data/anteprime.json";
 
 const state = {
   data: null,
@@ -25,6 +27,7 @@ const state = {
   filtro: "tutte", // filtro della vista calendario: tutte|disputate|da-disputare
   calRows: [], // partite mostrate nella vista calendario (per la scheda dettagli)
   partita: "", // id breve della partita aperta nella scheda ("" = scheda chiusa)
+  anteprime: new Set(), // id delle partite che hanno la pagina statica per l'anteprima
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -665,17 +668,27 @@ function iniziali(nome) {
   return parole.length > 1 ? (parole[0][0] + parole[1][0]).toUpperCase() : parole[0].slice(0, 2).toUpperCase();
 }
 
+// Il link da condividere. Se la partita ha la sua pagina statica si usa
+// quella: e' l'unica che mostra su WhatsApp la card con i loghi e la data,
+// perche' i crawler non eseguono JavaScript. Senza pagina statica (partita
+// appena arrivata dal vivo, non ancora nel calendario salvato) si torna al
+// link diretto: funziona sempre, ma l'anteprima e' quella della societa'.
+function linkPartita(m) {
+  const id = matchId(m);
+  if (state.anteprime.has(id)) return new URL(`partite/${id}/`, document.baseURI).href;
+  // Il link deve portare alla scheda di QUESTA partita, non alla pagina che
+  // si sta guardando: si parte dall'indirizzo attuale (che tiene filtri e
+  // vista) e si impone l'id, cosi' non si perdono ?squadra= o ?campionato=.
+  const params = new URLSearchParams(window.location.search);
+  params.set("partita", id);
+  return `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+}
+
 async function condividiPartita(m, quando) {
   const testo = `${titolaNome(m.casa)} - ${titolaNome(m.trasferta)}${
     quando ? ` · ${quando}` : ""
   }${m.palestra ? ` · ${titolaNome(m.palestra)}` : ""}`;
-  // Il link deve portare alla scheda di QUESTA partita, non alla pagina che
-  // si sta guardando: altrimenti chi lo apre si trova tutto il calendario.
-  // Si parte dall'indirizzo attuale (che tiene filtri e vista) e si impone
-  // l'id, cosi' non si perdono ?squadra= o ?campionato=.
-  const params = new URLSearchParams(window.location.search);
-  params.set("partita", matchId(m));
-  const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+  const url = linkPartita(m);
   if (navigator.share) {
     try {
       await navigator.share({ title: "ASD Astrovolley", text: testo, url });
@@ -1333,22 +1346,10 @@ function venueIcon(inCasa, size = 26, cls = "venue-icon") {
 // Le partite vengono rilette dal vivo dopo il primo disegno e l'ordine
 // cambia: un indice salvato nel DOM non e' piu' affidabile. Si usa una chiave
 // fatta di data, squadre e campionato, che resta valida dopo il merge.
-function matchKey(m) {
-  return [m.data, m.casa, m.trasferta, m._comp?.id || m.campionato || ""].join("|");
-}
-
-// Le partite non hanno un id nel JSON: se ne ricava uno breve e stabile dalla
-// stessa chiave usata per ritrovarle. FNV-1a a 32 bit in base36: 5-7 caratteri,
-// nessuna collisione sulle 346 partite attuali. Deve restare identico tra
-// generazioni diverse, altrimenti i link gia' condivisi si rompono.
-function matchId(m) {
-  let h = 0x811c9dc5;
-  for (const ch of new TextEncoder().encode(matchKey(m))) {
-    h ^= ch;
-    h = Math.imul(h, 0x01000193) >>> 0;
-  }
-  return h.toString(36);
-}
+// La chiave e l'id stanno in comune.js perche' li usa anche il controllo
+// automatico, che confronta gli id con le pagine generate da anteprime.py.
+const matchKey = (m) => chiaveMatch(m, m._comp);
+const matchId = (m) => idMatch(m, m._comp);
 
 // La prossima partita e' un bersaglio di click a se': sta dentro la card (che
 // porta al calendario) ma aprira' la scheda di quella singola partita.
@@ -1526,6 +1527,19 @@ async function init() {
     }
   } catch {
     state.squadre = [];
+  }
+
+  // Elenco delle partite con l'anteprima statica. Se il file manca o e'
+  // rotto si condivide il link diretto: nessun errore, solo un'anteprima
+  // generica.
+  try {
+    const resAnt = await fetch(`${ANTEPRIME_URL}?v=${Date.now()}`, { cache: "no-store" });
+    if (resAnt.ok) {
+      const elenco = await resAnt.json();
+      state.anteprime = new Set(Array.isArray(elenco.partite) ? elenco.partite : []);
+    }
+  } catch {
+    state.anteprime = new Set();
   }
 
   // I filtri possono arrivare dall'indirizzo (?squadra=..., ?vista=...).
