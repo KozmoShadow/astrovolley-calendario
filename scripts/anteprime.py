@@ -145,11 +145,18 @@ def appartiene(partita, competizione, squadra) -> bool:
 
 
 def partite_del_club(dati, squadre):
-    """Le partite che riguardano una delle nostre squadre, con la competizione."""
+    """Le partite che riguardano una delle nostre squadre.
+
+    Restituisce anche la competizione e lo slug della squadra: la pagina di
+    anteprima rimanda al calendario di quella squadra, cosi' chi apre il link
+    trova la partita nel suo contesto invece che sulla pagina iniziale.
+    """
     for competizione in dati.get("competitions") or []:
         for partita in competizione.get("matches") or []:
-            if any(appartiene(partita, competizione, s) for s in squadre):
-                yield partita, competizione
+            for squadra in squadre:
+                if appartiene(partita, competizione, squadra):
+                    yield partita, competizione, squadra.get("slug") or ""
+                    break
 
 
 # ------------------------------------------------------------ immagine
@@ -282,12 +289,14 @@ def descrizione(partita, competizione) -> str:
     return " · ".join(p for p in pezzi if p)
 
 
-def pagina(partita, competizione, id_p, nome_immagine) -> str:
+def pagina(partita, competizione, id_p, nome_immagine, slug) -> str:
     casa = titola_nome(partita.get("casa"))
     trasferta = titola_nome(partita.get("trasferta"))
     titolo = f"{casa} – {trasferta}"
     indirizzo = f"{BASE_PUBBLICA}partite/{id_p}/"
-    ritorno = f"../../?partita={id_p}"
+    # La squadra resta nell'indirizzo: chi apre la partita la vede dentro il
+    # suo calendario, non sulla pagina iniziale.
+    ritorno = f"../../?squadra={slug}&partita={id_p}" if slug else f"../../?partita={id_p}"
     return f"""<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -311,7 +320,7 @@ def pagina(partita, competizione, id_p, nome_immagine) -> str:
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="{html.escape(f'{casa} contro {trasferta}')}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="{BASE_PUBBLICA}?partita={id_p}" />
+  <link rel="canonical" href="{BASE_PUBBLICA}?{'squadra=' + slug + '&amp;' if slug else ''}partita={id_p}" />
   <meta http-equiv="refresh" content="0; url={ritorno}" />
   <script>location.replace({json.dumps(ritorno)});</script>
 </head>
@@ -349,7 +358,7 @@ def main() -> None:
 
     visti = {}
     generate = []
-    for partita, competizione in partite_del_club(dati, squadre):
+    for partita, competizione, slug in partite_del_club(dati, squadre):
         id_p = id_partita(partita, competizione)
         if id_p in visti:
             raise SystemExit(
@@ -362,7 +371,7 @@ def main() -> None:
         cartella.mkdir(parents=True, exist_ok=True)
         immagine = nome_immagine(partita, competizione)
         comporre(partita, competizione, cartella / immagine)
-        (cartella / "index.html").write_text(pagina(partita, competizione, id_p, immagine))
+        (cartella / "index.html").write_text(pagina(partita, competizione, id_p, immagine, slug))
 
         # Le immagini con un'altra impronta sono versioni vecchie della stessa
         # partita: la pagina ora punta a quella nuova.

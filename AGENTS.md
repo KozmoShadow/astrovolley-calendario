@@ -534,9 +534,9 @@ mezzo campionato: non togliere quel controllo.
 - Gli span visivi del blocchetto sono `aria-hidden`, con un `sr-only` che dice
   "mar 17 nov 2026, ore 20:45": uno screen reader leggerebbe "NOV 26 17 20:45",
   che e' incomprensibile.
-- `?campionato=<id>` apre il sito con il pannello gia' aperto. Chiudendo il
-  pannello il parametro viene tolto dall'indirizzo. Il vecchio `?vista=<id>`
-  continua a funzionare e apre il pannello (compatibilita' con i link diffusi).
+- `?campionato=<id>` apre il sito con il pannello gia' aperto. Serve solo per i
+  link gia' diffusi: viene letto all'apertura e poi tolto dall'indirizzo (vedi
+  "Indirizzo corto"). Il vecchio `?vista=<id>` funziona allo stesso modo.
 
 ## Link diretti a una squadra (`?squadra=`, `?vista=`)
 - `?squadra=<slug>` apre il sito gia' filtrato su quella squadra, con
@@ -552,9 +552,9 @@ mezzo campionato: non togliere quel controllo.
   usa l'id (`asi-open-misto-elite`, `fipav-94273`), che e' anche il nome dei
   file in `data/asi/`. Rinominare quello significa rinominare i file e
   riscrivere i riferimenti in `schedule.json`.
-- Cambiare filtro aggiorna l'indirizzo (`syncUrl`, `pushState`), quindi il tasto
-  Indietro del browser annulla il filtro invece di uscire dal sito; `popstate`
-  rilegge i parametri.
+- Cambiare filtro lascia una voce di cronologia (`syncUrl`, `pushState`), quindi
+  il tasto Indietro annulla il filtro invece di uscire dal sito. `popstate`
+  rilegge lo stato della voce, non l'indirizzo (vedi "Indirizzo corto").
 - Uno slug sconosciuto non e' un errore: si apre il calendario normale. Se
   `squadre.json` manca o e' rotto, il sito funziona con i nomi "astro".
 - `nomi` accetta tutte le grafie con cui la stessa squadra compare nei
@@ -562,6 +562,29 @@ mezzo campionato: non togliere quel controllo.
 - **`ASD ASTROVOLLEY` (Under 19) e `ASD Astrovolley` (Open Misto Elite) sono due
   squadre diverse**, non due grafie della stessa: e' per questo che ogni voce
   dichiara il proprio `campionato`.
+
+## Indirizzo corto (`?squadra=`, `?partita=` e basta)
+- **Nell'indirizzo restano solo `squadra` e `partita`**: sono le due cose che
+  servono a chi riceve il link. Vista, filtro e pannello del campionato non ci
+  sono piu': stanno nello **stato della voce di cronologia**
+  (`history.pushState(statoDellaVista(), "", url)`).
+- Effetto voluto: l'indirizzo non arriva piu' a
+  `?squadra=misto-cercola&campionato=...&vista=calendario`, ma resta
+  `?squadra=misto-cercola`.
+- **Ricaricare e tornare indietro funzionano lo stesso**, perche' `history.state`
+  sopravvive al ricaricamento e ogni voce porta la propria vista. In `init()` e
+  in `popstate` si legge prima `history.state` e solo in mancanza si torna a
+  leggere l'indirizzo (`applicaVista` da' la precedenza alla voce).
+- **Costo, da conoscere**: chi copia l'indirizzo dalla barra del browser prende
+  la squadra ma non la vista. Per condividere una partita c'e' il pulsante
+  "Condividi partita", che passa dalla pagina `/partite/<id>/`: quello resta
+  completo.
+- **Gli indirizzi lunghi di prima continuano a funzionare**: vengono letti,
+  applicati e poi sostituiti con la forma corta (`replaceState`), quindi un link
+  gia' incollato in un gruppo non si rompe.
+- `scripts/verifica.mjs` controlla che nessuno rimetta `vista`, `campionato` o
+  `filtro` nella query: sarebbe una regressione silenziosa, il sito
+  funzionerebbe lo stesso ma con l'indirizzo lungo.
 
 ## Link diretti a una partita (`?partita=`)
 - `?partita=<id>` apre direttamente la scheda di dettaglio di quella partita,
@@ -698,7 +721,8 @@ all'indirizzo: su un hosting statico serve **un file per partita**. Lo genera
 aggiornamento (Pillow e' gia' installato li' per i loghi).
 
 - **Cosa produce**: `site/partite/<id>/index.html` (tag `og:` della partita +
-  rimando a `../../?partita=<id>`), `site/partite/<id>/anteprima-<impronta>.jpg`
+  rimando a `../../?squadra=<slug>&partita=<id>`),
+  `site/partite/<id>/anteprima-<impronta>.jpg`
   (card 1200×630) e `site/data/anteprime.json` (elenco degli id).
 - **`<id>` e' lo stesso di `idMatch()` in `site/comune.js`** (FNV-1a 32 bit in
   base36 di `data|casa|trasferta|campionato`). Il calcolo esiste in due
