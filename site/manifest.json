@@ -9,6 +9,7 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
+  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
   "background_color": "#180c22",
   "theme_color": "#180c22",
   "categories": ["sports", "lifestyle"],

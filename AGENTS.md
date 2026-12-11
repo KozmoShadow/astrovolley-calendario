@@ -672,8 +672,18 @@ nessuna app da pubblicare: è lo stesso sito, con un service worker davanti.
   (Condividi → Aggiungi a Home). La × o «Ho capito» scrivono
   `astrovolley-installa-nascosto` in `localStorage`: chi l'ha chiuso non lo rivede.
   Non compare se il sito gira già come app (`display-mode: standalone`).
+- **Anteprima dei link condivisi**: le tre pagine hanno i tag `og:*` con
+  **indirizzi assoluti** (`https://kozmoshadow.github.io/astrovolley-calendario/…`)
+  e `assets/og-immagine.png` 1200×630. I crawler di WhatsApp e dei social non
+  risolvono i percorsi relativi: con `og:image` relativo il link arriva senza
+  anteprima. Se cambia il dominio di pubblicazione vanno aggiornati i tag nelle
+  pagine **e** la costante `BASE_PUBBLICA` in `scripts/verifica.mjs`.
+- **`launch_handler`**: il manifest chiede `client_mode: ["navigate-existing", "auto"]`,
+  così un link aperto mentre l'app è in uso riusa la finestra già aperta invece
+  di aprirne una seconda. Chromium lo rispetta, gli altri lo ignorano.
 - **Controlli**: `node scripts/verifica.mjs` verifica manifest, icone presenti,
-  esistenza di ogni file di `FILE_GUSCIO`, presenza di `pwa.js` nelle tre pagine.
+  esistenza di ogni file di `FILE_GUSCIO`, presenza di `pwa.js` nelle tre pagine,
+  tag Open Graph con indirizzi assoluti e immagine di anteprima esistente.
 - **Prova offline a mano**: `python3 -m http.server 12000 --directory site`,
   aprire `http://localhost:12000`, ricaricare una volta (il service worker si
   installa al primo caricamento e serve dal secondo), poi fermare il server e
