@@ -455,5 +455,37 @@ verifica(
   "vista e campionato devono stare in history.state, non nella query"
 );
 
+// --------------------------------------------------------- statistiche
+// GoatCounter: senza cookie, senza IP salvati, quindi senza banner. Sta nelle
+// tre pagine vere e non nelle pagine di anteprima, che scarica anche il
+// crawler di WhatsApp (conterebbe bot). Due errori sono facili da fare e
+// invisibili: dimenticarlo su una pagina, o rimetterlo dove non va.
+const PAGINE_CONTATE = ["index.html", "dirigenza/index.html", "prenota/index.html"];
+const senzaContatore = [];
+for (const pagina of PAGINE_CONTATE) {
+  const html = await leggi(pagina);
+  if (!html.includes("data-goatcounter=\"https://kozmoshadow.goatcounter.com/count\"")) {
+    senzaContatore.push(pagina);
+  }
+}
+verifica(
+  "le tre pagine hanno il contatore delle visite",
+  senzaContatore.length === 0,
+  senzaContatore.join(", ")
+);
+
+const anteprimeContate = [];
+for (const [m, comp] of nostre) {
+  const id = idMatch(m, comp);
+  if (!(await esiste(`partite/${id}/index.html`))) continue;
+  const html = await leggi(`partite/${id}/index.html`);
+  if (html.includes("goatcounter")) anteprimeContate.push(id);
+}
+verifica(
+  "le pagine di anteprima non hanno il contatore (niente bot nei numeri)",
+  anteprimeContate.length === 0,
+  anteprimeContate.slice(0, 5).join(", ")
+);
+
 console.log(falliti ? `\n${falliti} controlli falliti` : "\ntutti i controlli superati");
 process.exit(falliti ? 1 : 0);
