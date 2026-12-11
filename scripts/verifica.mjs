@@ -412,7 +412,7 @@ for (const [m, comp] of nostre) {
   if (
     !campo("title") ||
     !immagine.startsWith("https://") ||
-    !html.includes(`?partita=${id}`) ||
+    !html.includes(`partita=${id}`) ||
     !(await esiste(relativa))
   ) {
     pagineRotte.push(`${id}: ${immagine || "og:image assente"}`);
@@ -443,6 +443,16 @@ verifica(
   "il link condiviso usa la pagina di anteprima quando esiste",
   /partite\/\$\{id\}\//.test(app) && /state\.anteprime\.has\(id\)/.test(app),
   "senza questo il link resta ?partita= e l'anteprima non compare"
+);
+// L'indirizzo deve restare corto: squadra e partita, nient'altro. Vista,
+// filtro e pannello viaggiano nello stato della voce di cronologia. Se
+// qualcuno li rimette nell'indirizzo il sito continua a funzionare, ma il
+// link torna lungo: e' una regressione che nessun altro controllo vede.
+verifica(
+  "l'indirizzo porta solo squadra e partita",
+  !/params\.set\("(vista|campionato|filtro)"/.test(app) &&
+    /window\.history\.state/.test(app),
+  "vista e campionato devono stare in history.state, non nella query"
 );
 
 console.log(falliti ? `\n${falliti} controlli falliti` : "\ntutti i controlli superati");

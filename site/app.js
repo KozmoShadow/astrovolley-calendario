@@ -221,42 +221,50 @@ function isPanelOpen() {
   return true;
 }
 
-// L'indirizzo rispecchia filtri e pannello aperto, cosi' il link si puo'
-// copiare e incollare (es. nei gruppi delle squadre) e riapre la stessa vista.
-// I cambi fatti dall'utente finiscono nella cronologia: il tasto Indietro
-// annulla il filtro invece di uscire dal sito.
+// L'indirizzo porta solo la squadra e la partita aperta: sono le due cose che
+// servono a chi riceve il link. Vista, filtro e pannello restano fuori
+// dall'indirizzo e viaggiano nello stato della voce di cronologia, cosi'
+// ricaricare la pagina o tornare indietro li ritrova lo stesso, ma
+// l'indirizzo resta corto e leggibile.
+//
+// I cambi fatti dall'utente finiscono comunque nella cronologia: il tasto
+// Indietro annulla la vista invece di uscire dal sito, anche quando
+// l'indirizzo non cambia.
+function statoDellaVista() {
+  return {
+    squadra: state.team,
+    campionato: state.panel,
+    vista: state.calendario ? "calendario" : "",
+    filtro: state.calendario ? state.filtro : "",
+    partita: state.partita,
+  };
+}
+
 function syncUrl(opts = {}) {
   if (!window.history?.pushState) return;
   const params = new URLSearchParams();
   if (state.team) params.set("squadra", state.team);
-  if (state.panel) params.set("campionato", state.panel);
-  if (state.calendario) {
-    params.set("vista", "calendario");
-    // "tutte" e' il valore di partenza: scriverlo allunga l'indirizzo senza
-    // dire nulla di nuovo.
-    if (state.filtro !== "tutte") params.set("filtro", state.filtro);
-  }
   // La partita aperta va nell'indirizzo: e' quello che rende il link
-  // condivisibile. Sta per ultima, dopo i filtri, cosi' si legge meglio.
+  // condivisibile.
   if (state.partita) params.set("partita", state.partita);
   const qs = params.toString();
   const url = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
-  if (url === `${window.location.pathname}${window.location.search}${window.location.hash}`) return;
-  if (opts.replace) window.history.replaceState(null, "", url);
-  else window.history.pushState(null, "", url);
+  const vista = statoDellaVista();
+  const attuale = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  const vistaAttuale = JSON.stringify(window.history.state || {});
+  // Niente da registrare: stesso indirizzo e stessa vista. Senza questo
+  // controllo ogni ridisegno lascerebbe una voce di cronologia in piu'.
+  if (url === attuale && JSON.stringify(vista) === vistaAttuale) return;
+  if (opts.replace) window.history.replaceState(vista, "", url);
+  else window.history.pushState(vista, "", url);
 }
 
-// All'apertura i filtri arrivano dall'indirizzo. Uno slug o un campionato
-// sconosciuto non devono rompere la pagina: si apre il calendario normale.
-function applyUrlState() {
-  const params = new URLSearchParams(window.location.search);
-  const team = (params.get("squadra") || "").trim();
-  const vista = (params.get("vista") || "").trim();
-  const campionato = (params.get("campionato") || "").trim();
-
-  state.team = team && ourTeams().some((t) => t.slug === team) ? team : "";
+// Riconosce uno stato salvato in una voce di cronologia (o ricavato
+// dall'indirizzo). Uno slug o un campionato sconosciuto non devono rompere la
+// pagina: si apre il calendario normale.
+function applicaVista({ squadra = "", campionato = "", vista = "", filtro = "", partita = "" }) {
+  state.team = squadra && ourTeams().some((t) => t.slug === squadra) ? squadra : "";
   state.calendario = vista === "calendario";
-  const filtro = (params.get("filtro") || "").trim();
   if (["tutte", "disputate", "da-disputare"].includes(filtro)) state.filtro = filtro;
   // I vecchi link usavano ?vista=<id campionato> per aprire un campionato:
   // ora il campionato e' un pannello, quindi si accetta anche quella forma.
@@ -264,11 +272,25 @@ function applyUrlState() {
   const scelto = campionato || legacy;
   state.panel = state.competitions.some((c) => c.id === scelto) ? scelto : "";
   state.round = null;
-  state.partita = (params.get("partita") || "").trim();
+  state.partita = (partita || "").trim();
   // `partita` non entra qui: non e' un filtro che cambia la vista, e' solo una
   // scheda da aprire sopra la pagina. Se l'id e' sconosciuto si resta sulla
   // landing invece di finire su un calendario vuoto di senso.
   return Boolean(state.team || state.panel || state.calendario);
+}
+
+// All'apertura la vista arriva dall'indirizzo. Gli indirizzi lunghi di prima
+// (?vista=, ?campionato=, ?filtro=) continuano a funzionare: vengono letti,
+// applicati e poi sostituiti con la forma corta.
+function applyUrlState() {
+  const params = new URLSearchParams(window.location.search);
+  return applicaVista({
+    squadra: (params.get("squadra") || "").trim(),
+    vista: (params.get("vista") || "").trim(),
+    campionato: (params.get("campionato") || "").trim(),
+    filtro: (params.get("filtro") || "").trim(),
+    partita: (params.get("partita") || "").trim(),
+  });
 }
 
 
@@ -1543,7 +1565,6 @@ async function init() {
   }
 
   // I filtri possono arrivare dall'indirizzo (?squadra=..., ?vista=...).
-  const daUrl = applyUrlState();
 
   renderHeader();
   renderTeamHead();
@@ -1597,6 +1618,12 @@ async function init() {
   });
 
   // La vista va letta prima di aprire la scheda: showCalendar la azzera.
+  // Arriva dalla voce di cronologia (ricaricamento, avanti/indietro) oppure
+  // dall'indirizzo (link appena aperto). La voce ha la precedenza: l'indirizzo
+  // ora porta solo la squadra, quindi da solo non direbbe se si era nel
+  // calendario o nella classifica.
+  const salvato = window.history.state && typeof window.history.state === "object" ? window.history.state : null;
+  const daUrl = salvato ? applicaVista(salvato) : applyUrlState();
   const vuoleCalendario = state.calendario;
   if (daUrl) showCalendar(state.team, vuoleCalendario ? "calendario" : "classifica");
   else showLanding({ fromUrl: true });
@@ -1609,11 +1636,16 @@ async function init() {
   // Un id vecchio o sbagliato non deve rompere niente: se non si trova, si
   // resta sulla pagina normale.
   if (state.partita) apriPartitaDaUrl();
-  window.addEventListener("popstate", () => {
+  window.addEventListener("popstate", (evento) => {
     state.team = "";
     state.panel = "";
     state.calendario = false;
-    const conFiltri = applyUrlState();
+    // La vista sta nella voce di cronologia, non nell'indirizzo: senza
+    // leggerla, "indietro" dalla classifica al calendario non cambierebbe
+    // niente (l'indirizzo e' lo stesso). Se la voce non ha uno stato nostro
+    // (link esterno, ricaricamento) si torna a leggere l'indirizzo.
+    const salvato = evento.state && typeof evento.state === "object" ? evento.state : null;
+    const conFiltri = salvato ? applicaVista(salvato) : applyUrlState();
     const vuoleCal = state.calendario;
     // Indietro fino all'URL nudo riporta alle card.
     if (conFiltri) showCalendar(state.team, vuoleCal ? "calendario" : "classifica");
