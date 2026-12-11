@@ -1,7 +1,7 @@
 {
   "societa": "ASD ASTROVOLLEY",
   "stagione": "2026/27",
-  "generato_il": "2026-12-11T08:17:25+00:00",
+  "generato_il": "2026-12-11T16:23:21+00:00",
   "fonte_primaria": "fipav_napoli",
   "live": {
     "base_url": "https://www.fipavnapoli.it",
@@ -1113,9 +1113,9 @@
           "trasferta": "SANTA MARIA ROSA NOVA",
           "risultato": "",
           "parziali": "",
-          "palestra": "ISTITUTO IV CIRCOLO DIDATTICO STANZIALE",
-          "impianto": "ISTITUTO IV CIRCOLO DIDATTICO STANZIALE SAN GIORGIO A CREMANO SAN GIORGIO A CREMANO NA VIA FRANCESCO CAPPIELLO N° 47",
-          "indirizzo": "VIA FRANCESCO CAPPIELLO N° 47, SAN GIORGIO A CREMANO SAN GIORGIO A CREMANO NA",
+          "palestra": "PALESTRA SMS RADICE",
+          "impianto": "PALESTRA SMS RADICE MASSA DI SOMMA NA VIA SANTA 1",
+          "indirizzo": "VIA SANTA 1, MASSA DI SOMMA NA",
           "logo_casa": "assets/loghi/fipav/772.webp",
           "logo_trasferta": "assets/loghi/fipav/4461.webp"
         },
@@ -4647,12 +4647,12 @@
           "data": "2026-12-10 21:30",
           "casa": "Volley Mugnano Flame",
           "trasferta": "ASD Astrovolley",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 1",
+          "parziali": "25-17 16-25 25-13 25-14",
           "palestra": "SMS \"Illuminato - Cirino\"",
           "indirizzo": "Via Cesare Pavese, Trav. I, 4, Mugnano di Napoli",
           "gara": "829",
-          "stato": "pending",
+          "stato": "completed",
           "logo_casa": "assets/loghi/asi/squadra-152.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-149.webp"
         },
@@ -6584,14 +6584,14 @@
         },
         {
           "squadra": "Volley Mugnano Flame",
-          "punti": 3,
-          "pg": 4,
-          "pv": 1,
+          "punti": 6,
+          "pg": 5,
+          "pv": 2,
           "pp": 3,
-          "sf": 4,
-          "ss": 9,
-          "pf": 250,
-          "ps": 310
+          "sf": 7,
+          "ss": 10,
+          "pf": 341,
+          "ps": 379
         },
         {
           "squadra": "La Fenice",
@@ -6607,13 +6607,13 @@
         {
           "squadra": "ASD Astrovolley",
           "punti": 0,
-          "pg": 5,
+          "pg": 6,
           "pv": 0,
-          "pp": 5,
-          "sf": 0,
-          "ss": 15,
-          "pf": 253,
-          "ps": 375
+          "pp": 6,
+          "sf": 1,
+          "ss": 18,
+          "pf": 322,
+          "ps": 466
         },
         {
           "squadra": "Ziosta Suri Sport",

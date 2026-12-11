@@ -73,7 +73,7 @@ export const PALESTRE = {
   "2026-12-12 16:00|asd ercolano|academy volley fiamma": "Palestra I.C. 5 Maiuri",
   "2026-12-12 17:00|aironi volley|asd astrovolley": "PALESTRA SM A. D'AVINO",
   "2026-12-13 11:15|vico equense|asd parco citta": "PALASPORT VICO EQUENSE",
-  "2026-12-13 16:30|minerva medica flyer|santa maria rosa nova": "ISTITUTO IV CIRCOLO DIDATTICO STANZIALE",
+  "2026-12-13 16:30|minerva medica flyer|santa maria rosa nova": "PALESTRA SMS RADICE",
   "2026-12-13 17:30|asd volley volla|l'impronta andromeda": "PALESTRA I.C. \"V. DE SICA\"",
   "2026-12-13 18:00|astrovolley portici|volley world": "LS \"Filippo Silvestri\"",
   "2026-12-13 18:30|santa maria rosa nova|asd astrovolley": "PALA OFFICINA",
