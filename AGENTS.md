@@ -21,6 +21,11 @@ dell'ASD Astrovolley (FIPAV + ASI) e classifiche dei gironi.
 - `site/data/turni.json` — refertisti e addetti arbitro per partita
 - `site/data/dirigenza.json` — configurazione dell'area dirigenza
 - `site/data/partite-casa.csv` — gare in casa, generato dall'importer per il tab "Partite" del foglio
+- `site/manifest.json` — manifest PWA (nome, icone, scorciatoie per dirigenza e prenota)
+- `site/sw.js` — service worker: copia offline dell'interfaccia, dati sempre dalla rete
+- `site/pwa.js` — registrazione del service worker, uguale per tutte le pagine
+- `site/offline.html` — pagina di riserva quando manca la rete (autonoma, senza file esterni)
+- `site/assets/icona-192.png`, `icona-512.png` — icone dell app, logo su fondo bianco
 - `site/assets/logo.webp` — logo società nell'header, 192px WebP (vedi «Loghi»)
 
 ## Fonti dati
@@ -631,6 +636,49 @@ mezzo campionato: non togliere quel controllo.
   scheda. Cosi' lo spazio liberato va nel respiro: `margin-top: 10px` su `.meta`.
 - Il badge mostra **l'ente** (`fonte`: FIPAV/ASI), non la `categoria` del
   campionato: era un bug (il campionato ASI mostrava "Open Misto").
+
+## App installabile (`site/sw.js`, `site/pwa.js`, `site/manifest.json`)
+Il sito si può aggiungere alla schermata Home e funziona senza rete. Non c'è
+nessuna app da pubblicare: è lo stesso sito, con un service worker davanti.
+
+- **Strategie**: navigazioni e file in `site/data/` vanno **prima in rete** (così
+  i dati delle partite sono sempre freschi) e solo se la rete manca si usa la
+  copia; gli altri file del sito vanno da cache aggiornandosi in sottofondo.
+- **Risposta non-ok = rete assente**: un 502 del proxy o la pagina di un captive
+  portal non sono il sito. `pagina()` e `dati()` trattano `!risposta.ok` come un
+  errore e tornano alla copia salvata. Senza questo, offline si vedeva la pagina
+  d'errore del proxy invece del calendario.
+- **Chiave di cache senza query string**: `app.js` chiede i dati con
+  `?v=<timestamp>`, ma in cache deve restare una copia sola per file.
+- **`VERSIONE` in `sw.js`**: cambiarla quando cambia `FILE_GUSCIO`. All'attivazione
+  le cache con un'altra versione vengono cancellate; senza il cambio, un file
+  aggiunto alla lista non entra mai in cache per chi ha già installato.
+- **`offline.html` è autonoma**: viene servita anche per indirizzi che non sono
+  in cache, quindi non può richiamare `assets/`: stili e logo sono in linea
+  (base64). Un `<img src="assets/...">` lì dentro si rompe.
+- **`pwa.js` ricava la radice da `document.currentScript`**: registrare
+  `"sw.js"` con percorso relativo alla pagina darebbe scope `/dirigenza/` da
+  dirigenza. Lo stesso file va bene per tutte e tre le pagine.
+- **Icone**: tutte nascono da `logo-tondo.png` ridimensionato all'**86%** del lato
+  e appoggiato su **fondo bianco** (`icona-192`, `icona-512`, `apple-touch-icon`).
+  Niente fondo viola scuro e niente trasparenza: iOS riempie di nero i pixel
+  trasparenti, quindi un'icona trasparente diventa «logo su
+  quadrato nero». L'86% lascia il cerchio intero dentro il ritaglio circolare di
+  Android.
+- **Invito a installare** (`pwa.js`): un pannello in fondo allo schermo, creato dal
+  codice (nessun markup nelle pagine), che compare dopo 2,5 s solo su schermi
+  stretti o con dito (`pointer: coarse`). Su Android/Chrome usa
+  `beforeinstallprompt`; su iOS, dove quell'evento non esiste, spiega i due tocchi
+  (Condividi → Aggiungi a Home). La × o «Ho capito» scrivono
+  `astrovolley-installa-nascosto` in `localStorage`: chi l'ha chiuso non lo rivede.
+  Non compare se il sito gira già come app (`display-mode: standalone`).
+- **Controlli**: `node scripts/verifica.mjs` verifica manifest, icone presenti,
+  esistenza di ogni file di `FILE_GUSCIO`, presenza di `pwa.js` nelle tre pagine.
+- **Prova offline a mano**: `python3 -m http.server 12000 --directory site`,
+  aprire `http://localhost:12000`, ricaricare una volta (il service worker si
+  installa al primo caricamento e serve dal secondo), poi fermare il server e
+  ricaricare: la home e `/dirigenza/` devono comparire, un indirizzo mai visto
+  deve mostrare «Sei offline».
 
 ## Convenzioni
 - Tutti i colori del sito stanno nel blocco `:root` in cima a `site/styles.css`.
