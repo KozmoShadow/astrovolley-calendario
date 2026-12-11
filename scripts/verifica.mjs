@@ -314,5 +314,48 @@ verifica(
   "registrare con un percorso relativo alla pagina sbaglierebbe lo scope"
 );
 
+// -------------------------------------------------- anteprima dei link
+// WhatsApp e gli altri crawler non risolvono i percorsi relativi: un og:image
+// scritto come "assets/..." non mostra nessuna anteprima, e chi riceve la
+// partita vede solo l'indirizzo nudo. Qui si controlla che i campi ci siano,
+// che gli indirizzi siano assoluti e che l'immagine esista davvero.
+const BASE_PUBBLICA = "https://kozmoshadow.github.io/astrovolley-calendario/";
+const senzaAnteprima = [];
+const immaginiMancanti = [];
+for (const pagina of pagine) {
+  const html = await leggi(pagina);
+  const campo = (nome) => {
+    const trovato = html.match(new RegExp(`property="og:${nome}" content="([^"]*)"`));
+    return trovato ? trovato[1] : "";
+  };
+  const url = campo("url");
+  const immagine = campo("image");
+  if (
+    !campo("title") ||
+    !campo("description") ||
+    !url.startsWith("https://") ||
+    !immagine.startsWith("https://")
+  ) {
+    senzaAnteprima.push(pagina);
+  } else if (!(await esiste(immagine.replace(BASE_PUBBLICA, "")))) {
+    immaginiMancanti.push(immagine);
+  }
+}
+verifica(
+  "le tre pagine hanno i tag Open Graph, con indirizzi assoluti",
+  senzaAnteprima.length === 0,
+  senzaAnteprima.join(", ")
+);
+verifica(
+  "l'immagine di anteprima dei link esiste nel sito",
+  immaginiMancanti.length === 0,
+  immaginiMancanti.join(", ")
+);
+verifica(
+  "manifest.json chiede di riusare la finestra gia' aperta per i link",
+  (manifest.launch_handler?.client_mode || []).includes("navigate-existing"),
+  JSON.stringify(manifest.launch_handler)
+);
+
 console.log(falliti ? `\n${falliti} controlli falliti` : "\ntutti i controlli superati");
 process.exit(falliti ? 1 : 0);
