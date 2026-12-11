@@ -676,10 +676,22 @@ function openMatchModal(m, opts = {}) {
   $("#modal-content .sheet-close")?.addEventListener("click", closeModal);
   $("#share-match")?.addEventListener("click", () => condividiPartita(m, quando));
   openModal();
+  contaScheda();
   // L'indirizzo porta la partita aperta: cosi' il link incollato in chat
   // riapre questa scheda e non la lista intera.
   state.partita = matchId(m);
   if (!opts.fromUrl) syncUrl();
+}
+
+// Un evento a parte per l'apertura di una scheda: dice quante persone guardano
+// davvero il dettaglio di una partita, non solo la home. Se GoatCounter non e'
+// caricato (bloccato, offline) non succede niente.
+function contaScheda() {
+  try {
+    window.goatcounter?.count?.({ path: "scheda-partita", event: true });
+  } catch {
+    // statistiche facoltative: un errore qui non deve rompere la scheda
+  }
 }
 
 // Iniziali per il segnaposto quando manca il logo: "ASD Astrovolley" -> "AA".

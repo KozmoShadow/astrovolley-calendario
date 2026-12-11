@@ -746,6 +746,27 @@ aggiornamento (Pillow e' gia' installato li' per i loghi).
 - **Aggiungere una partita a mano** non serve: si rigenera tutto con
   `python3 scripts/anteprime.py` dopo aver aggiornato il calendario.
 
+## Statistiche delle visite (GoatCounter)
+- Account `kozmoshadow`. Lo script sta nelle tre pagine vere (`index.html`,
+  `dirigenza/index.html`, `prenota/index.html`) e **non** nelle pagine
+  `/partite/<id>/`.
+- **Perché non nelle pagine di anteprima**: le scarica anche il crawler di
+  WhatsApp per costruire la card del link. Con lo script dentro, ogni link
+  condiviso conterebbe come visita. `verifica.mjs` controlla entrambe le
+  direzioni (presente nelle tre pagine, assente nelle anteprime).
+- Nessun cookie e nessun IP salvato: nessun banner, nessun consenso. Non
+  aggiungere altri traccianti senza un motivo che regga.
+- Oltre alle visite si manda un **evento** `scheda-partita` a ogni apertura
+  della scheda (`contaScheda()` in `app.js`): dice quante persone guardano
+  davvero il dettaglio di una partita, non solo la home.
+- GoatCounter **non conta da localhost né dai browser pilotati** (`is_bot()`).
+  Per provarlo in locale servono `window.goatcounter = { allow_local: true }` e
+  `navigator.webdriver = false`; nei test Playwright le richieste verso
+  `*.goatcounter.com` vanno intercettate, altrimenti si sporcano i numeri veri.
+- Dettaglio per squadra, se un giorno servisse: `data-goatcounter-settings`
+  con `{"allow_query": true}` conta anche la query. Non è attivo perché
+  frammenterebbe le statistiche per `partita=<id>`.
+
 ## Convenzioni
 - Tutti i colori del sito stanno nel blocco `:root` in cima a `site/styles.css`.
 - L'esito delle partite (`esito-win`/`esito-loss` in `site/app.js`) si applica
