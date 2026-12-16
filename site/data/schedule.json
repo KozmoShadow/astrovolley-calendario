@@ -1,7 +1,7 @@
 {
   "societa": "ASD ASTROVOLLEY",
   "stagione": "2026/27",
-  "generato_il": "2026-12-15T20:33:57+00:00",
+  "generato_il": "2026-12-16T07:50:04+00:00",
   "fonte_primaria": "fipav_napoli",
   "live": {
     "base_url": "https://www.fipavnapoli.it",
@@ -4737,12 +4737,12 @@
           "data": "2026-12-15 20:45",
           "casa": "CS Volley FQL",
           "trasferta": "Volley Meta",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 0",
+          "parziali": "25-20 25-23 25-18",
           "palestra": "ISS \"Pitagora\"",
           "indirizzo": "Via Tiberio, 1, Pozzuoli",
           "gara": "831",
-          "stato": "pending",
+          "stato": "completed",
           "logo_casa": "assets/loghi/asi/squadra-159.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-157.webp"
         },
@@ -6495,6 +6495,17 @@
       ],
       "standings": [
         {
+          "squadra": "CS Volley FQL",
+          "punti": 16,
+          "pg": 7,
+          "pv": 5,
+          "pp": 2,
+          "sf": 18,
+          "ss": 7,
+          "pf": 584,
+          "ps": 475
+        },
+        {
           "squadra": "Kleos Volley",
           "punti": 15,
           "pg": 5,
@@ -6519,24 +6530,13 @@
         {
           "squadra": "Volley Meta",
           "punti": 14,
-          "pg": 5,
-          "pv": 5,
-          "pp": 0,
-          "sf": 15,
-          "ss": 3,
-          "pf": 434,
-          "ps": 333
-        },
-        {
-          "squadra": "CS Volley FQL",
-          "punti": 13,
           "pg": 6,
-          "pv": 4,
-          "pp": 2,
+          "pv": 5,
+          "pp": 1,
           "sf": 15,
-          "ss": 7,
-          "pf": 509,
-          "ps": 414
+          "ss": 6,
+          "pf": 495,
+          "ps": 408
         },
         {
           "squadra": "Volley Pimonte",
