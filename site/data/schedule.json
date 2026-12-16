@@ -1,7 +1,7 @@
 {
   "societa": "ASD ASTROVOLLEY",
   "stagione": "2026/27",
-  "generato_il": "2026-12-16T07:50:04+00:00",
+  "generato_il": "2026-12-16T23:17:45+00:00",
   "fonte_primaria": "fipav_napoli",
   "live": {
     "base_url": "https://www.fipavnapoli.it",
@@ -1232,9 +1232,9 @@
           "trasferta": "GIS OTTAVIANO",
           "risultato": "",
           "parziali": "",
-          "palestra": "ISTITUTO IV CIRCOLO DIDATTICO STANZIALE",
-          "impianto": "ISTITUTO IV CIRCOLO DIDATTICO STANZIALE SAN GIORGIO A CREMANO SAN GIORGIO A CREMANO NA VIA FRANCESCO CAPPIELLO N° 47",
-          "indirizzo": "VIA FRANCESCO CAPPIELLO N° 47, SAN GIORGIO A CREMANO SAN GIORGIO A CREMANO NA",
+          "palestra": "PALESTRA SMS RADICE",
+          "impianto": "PALESTRA SMS RADICE MASSA DI SOMMA NA VIA SANTA 1",
+          "indirizzo": "VIA SANTA 1, MASSA DI SOMMA NA",
           "logo_casa": "assets/loghi/fipav/772.webp",
           "logo_trasferta": "assets/loghi/fipav/3000.webp"
         },
@@ -1368,9 +1368,9 @@
           "trasferta": "UISP VOLLEY ERCOLANO",
           "risultato": "",
           "parziali": "",
-          "palestra": "ISTITUTO IV CIRCOLO DIDATTICO STANZIALE",
-          "impianto": "ISTITUTO IV CIRCOLO DIDATTICO STANZIALE SAN GIORGIO A CREMANO SAN GIORGIO A CREMANO NA VIA FRANCESCO CAPPIELLO N° 47",
-          "indirizzo": "VIA FRANCESCO CAPPIELLO N° 47, SAN GIORGIO A CREMANO SAN GIORGIO A CREMANO NA",
+          "palestra": "PALESTRA SMS RADICE",
+          "impianto": "PALESTRA SMS RADICE MASSA DI SOMMA NA VIA SANTA 1",
+          "indirizzo": "VIA SANTA 1, MASSA DI SOMMA NA",
           "logo_casa": "assets/loghi/fipav/772.webp",
           "logo_trasferta": "assets/loghi/fipav/748.webp"
         },
@@ -1946,9 +1946,9 @@
           "trasferta": "AIRONI VOLLEY",
           "risultato": "",
           "parziali": "",
-          "palestra": "ISTITUTO IV CIRCOLO DIDATTICO STANZIALE",
-          "impianto": "ISTITUTO IV CIRCOLO DIDATTICO STANZIALE SAN GIORGIO A CREMANO SAN GIORGIO A CREMANO NA VIA FRANCESCO CAPPIELLO N° 47",
-          "indirizzo": "VIA FRANCESCO CAPPIELLO N° 47, SAN GIORGIO A CREMANO SAN GIORGIO A CREMANO NA",
+          "palestra": "PALESTRA SMS RADICE",
+          "impianto": "PALESTRA SMS RADICE MASSA DI SOMMA NA VIA SANTA 1",
+          "indirizzo": "VIA SANTA 1, MASSA DI SOMMA NA",
           "logo_casa": "assets/loghi/fipav/772.webp",
           "logo_trasferta": "assets/loghi/fipav/1386.webp"
         },
@@ -2099,9 +2099,9 @@
           "trasferta": "ASD ASTROVOLLEY",
           "risultato": "",
           "parziali": "",
-          "palestra": "ISTITUTO IV CIRCOLO DIDATTICO STANZIALE",
-          "impianto": "ISTITUTO IV CIRCOLO DIDATTICO STANZIALE SAN GIORGIO A CREMANO SAN GIORGIO A CREMANO NA VIA FRANCESCO CAPPIELLO N° 47",
-          "indirizzo": "VIA FRANCESCO CAPPIELLO N° 47, SAN GIORGIO A CREMANO SAN GIORGIO A CREMANO NA",
+          "palestra": "PALESTRA SMS RADICE",
+          "impianto": "PALESTRA SMS RADICE MASSA DI SOMMA NA VIA SANTA 1",
+          "indirizzo": "VIA SANTA 1, MASSA DI SOMMA NA",
           "logo_casa": "assets/loghi/fipav/772.webp",
           "logo_trasferta": "assets/loghi/fipav/5690.webp"
         },
@@ -2701,8 +2701,8 @@
           "giornata": "6",
           "casa": "ASD VOLLEY VOLLA",
           "trasferta": "VOLLEY WORD",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 0",
+          "parziali": "25-14 25-17 25-16",
           "palestra": "PALESTRA I.C. \"V. DE SICA\"",
           "impianto": "PALESTRA I.C. \"V. DE SICA\" VOLLA NA VIA FILICHITO INCROCIO VIA MONTEOLIVETO",
           "indirizzo": "VIA FILICHITO INCROCIO VIA MONTEOLIVETO, VOLLA NA",
@@ -2934,14 +2934,14 @@
       "standings": [
         {
           "squadra": "ASD VOLLEY VOLLA",
-          "punti": 15,
-          "pg": 5,
-          "pv": 5,
+          "punti": 18,
+          "pg": 6,
+          "pv": 6,
           "pp": 0,
-          "sf": 15,
+          "sf": 18,
           "ss": 2,
-          "pf": 414,
-          "ps": 282
+          "pf": 489,
+          "ps": 329
         },
         {
           "squadra": "VICTORIA MARANO APD",
@@ -2968,13 +2968,13 @@
         {
           "squadra": "VOLLEY WORD",
           "punti": 6,
-          "pg": 5,
+          "pg": 6,
           "pv": 2,
-          "pp": 3,
+          "pp": 4,
           "sf": 7,
-          "ss": 10,
-          "pf": 347,
-          "ps": 372
+          "ss": 13,
+          "pf": 394,
+          "ps": 447
         },
         {
           "squadra": "ASD ASTROVOLLEY",
@@ -3161,32 +3161,14 @@
           "data": "2026-12-16 21:45",
           "casa": "Astrovolley Cercola",
           "trasferta": "Nuova Rinascita",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 0",
+          "parziali": "25-2 25-18 25-20",
           "palestra": "IC \"Custra\"",
           "indirizzo": "Via Modigliani, 1, Cercola",
           "gara": "974",
-          "stato": "pending",
+          "stato": "completed",
           "logo_casa": "assets/loghi/asi/squadra-187.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-188.webp"
-        },
-        {
-          "fonte": "asi",
-          "campionato_id": "asi-open-misto-promozionale",
-          "campionato": "Open Misto Promozionale - Girone Unico",
-          "girone": "Open Misto Promozionale - Girone Unico",
-          "giornata": "3",
-          "data": "2026-12-17 21:00",
-          "casa": "Minerva Medica Flyer",
-          "trasferta": "Suri Sport",
-          "risultato": "",
-          "parziali": "",
-          "palestra": "IC \"Eduardo De Filippo\"",
-          "indirizzo": "Via Cavalli di Bronzo, 5, San Giorgio a Cremano",
-          "gara": "975",
-          "stato": "pending",
-          "logo_casa": "assets/loghi/asi/squadra-204.webp",
-          "logo_trasferta": "assets/loghi/asi/squadra-190.webp"
         },
         {
           "fonte": "asi",
@@ -3223,6 +3205,24 @@
           "stato": "pending",
           "logo_casa": "assets/loghi/asi/squadra-186.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-189.webp"
+        },
+        {
+          "fonte": "asi",
+          "campionato_id": "asi-open-misto-promozionale",
+          "campionato": "Open Misto Promozionale - Girone Unico",
+          "girone": "Open Misto Promozionale - Girone Unico",
+          "giornata": "3",
+          "data": "2026-12-23 21:00",
+          "casa": "Minerva Medica Flyer",
+          "trasferta": "Suri Sport",
+          "risultato": "",
+          "parziali": "",
+          "palestra": "IC \"Eduardo De Filippo\"",
+          "indirizzo": "Via Cavalli di Bronzo, 5, San Giorgio a Cremano",
+          "gara": "975",
+          "stato": "pending",
+          "logo_casa": "assets/loghi/asi/squadra-204.webp",
+          "logo_trasferta": "assets/loghi/asi/squadra-190.webp"
         },
         {
           "fonte": "asi",
@@ -4030,6 +4030,17 @@
           "ps": 76
         },
         {
+          "squadra": "Astrovolley Cercola",
+          "punti": 6,
+          "pg": 2,
+          "pv": 2,
+          "pp": 0,
+          "sf": 6,
+          "ss": 1,
+          "pf": 169,
+          "ps": 116
+        },
+        {
           "squadra": "Volley World",
           "punti": 6,
           "pg": 2,
@@ -4043,24 +4054,13 @@
         {
           "squadra": "Nuova Rinascita",
           "punti": 3,
-          "pg": 1,
+          "pg": 2,
           "pv": 1,
-          "pp": 0,
+          "pp": 1,
           "sf": 3,
-          "ss": 1,
-          "pf": 98,
-          "ps": 78
-        },
-        {
-          "squadra": "Astrovolley Cercola",
-          "punti": 3,
-          "pg": 1,
-          "pv": 1,
-          "pp": 0,
-          "sf": 3,
-          "ss": 1,
-          "pf": 94,
-          "ps": 76
+          "ss": 4,
+          "pf": 138,
+          "ps": 153
         },
         {
           "squadra": "Astrovolley Portici",

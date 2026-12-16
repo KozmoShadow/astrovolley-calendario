@@ -151,27 +151,13 @@
       "data": "2026-12-16 21:45",
       "casa": "Astrovolley Cercola",
       "trasferta": "Nuova Rinascita",
-      "risultato": "",
-      "parziali": "",
+      "risultato": "3 - 0",
+      "parziali": "25-2 25-18 25-20",
       "palestra": "IC \"Custra\"",
       "indirizzo": "Via Modigliani, 1, Cercola",
-      "stato": "pending",
+      "stato": "completed",
       "logo_casa": "assets/loghi/asi/squadra-187.webp",
       "logo_trasferta": "assets/loghi/asi/squadra-188.webp"
-    },
-    {
-      "gara": "975",
-      "giornata": "3",
-      "data": "2026-12-17 21:00",
-      "casa": "Minerva Medica Flyer",
-      "trasferta": "Suri Sport",
-      "risultato": "",
-      "parziali": "",
-      "palestra": "IC \"Eduardo De Filippo\"",
-      "indirizzo": "Via Cavalli di Bronzo, 5, San Giorgio a Cremano",
-      "stato": "pending",
-      "logo_casa": "assets/loghi/asi/squadra-204.webp",
-      "logo_trasferta": "assets/loghi/asi/squadra-190.webp"
     },
     {
       "gara": "976",
@@ -200,6 +186,20 @@
       "stato": "pending",
       "logo_casa": "assets/loghi/asi/squadra-186.webp",
       "logo_trasferta": "assets/loghi/asi/squadra-189.webp"
+    },
+    {
+      "gara": "975",
+      "giornata": "3",
+      "data": "2026-12-23 21:00",
+      "casa": "Minerva Medica Flyer",
+      "trasferta": "Suri Sport",
+      "risultato": "",
+      "parziali": "",
+      "palestra": "IC \"Eduardo De Filippo\"",
+      "indirizzo": "Via Cavalli di Bronzo, 5, San Giorgio a Cremano",
+      "stato": "pending",
+      "logo_casa": "assets/loghi/asi/squadra-204.webp",
+      "logo_trasferta": "assets/loghi/asi/squadra-190.webp"
     },
     {
       "gara": "978",
