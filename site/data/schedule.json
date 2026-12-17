@@ -1,7 +1,7 @@
 {
   "societa": "ASD ASTROVOLLEY",
   "stagione": "2026/27",
-  "generato_il": "2026-12-16T23:17:45+00:00",
+  "generato_il": "2026-12-17T20:52:10+00:00",
   "fonte_primaria": "fipav_napoli",
   "live": {
     "base_url": "https://www.fipavnapoli.it",
@@ -3194,24 +3194,6 @@
           "campionato": "Open Misto Promozionale - Girone Unico",
           "girone": "Open Misto Promozionale - Girone Unico",
           "giornata": "3",
-          "data": "2026-12-20 12:00",
-          "casa": "Astrovolley Portici",
-          "trasferta": "Indomita Sport Academy",
-          "risultato": "",
-          "parziali": "",
-          "palestra": "LS \"Filippo Silvestri\"",
-          "indirizzo": "Piazza San Pasquale, 1, Portici",
-          "gara": "977",
-          "stato": "pending",
-          "logo_casa": "assets/loghi/asi/squadra-186.webp",
-          "logo_trasferta": "assets/loghi/asi/squadra-189.webp"
-        },
-        {
-          "fonte": "asi",
-          "campionato_id": "asi-open-misto-promozionale",
-          "campionato": "Open Misto Promozionale - Girone Unico",
-          "girone": "Open Misto Promozionale - Girone Unico",
-          "giornata": "3",
           "data": "2026-12-23 21:00",
           "casa": "Minerva Medica Flyer",
           "trasferta": "Suri Sport",
@@ -3223,6 +3205,24 @@
           "stato": "pending",
           "logo_casa": "assets/loghi/asi/squadra-204.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-190.webp"
+        },
+        {
+          "fonte": "asi",
+          "campionato_id": "asi-open-misto-promozionale",
+          "campionato": "Open Misto Promozionale - Girone Unico",
+          "girone": "Open Misto Promozionale - Girone Unico",
+          "giornata": "3",
+          "data": "2027-01-03 18:00",
+          "casa": "Astrovolley Portici",
+          "trasferta": "Indomita Sport Academy",
+          "risultato": "",
+          "parziali": "",
+          "palestra": "LS \"Filippo Silvestri\"",
+          "indirizzo": "Piazza San Pasquale, 1, Portici",
+          "gara": "977",
+          "stato": "pending",
+          "logo_casa": "assets/loghi/asi/squadra-186.webp",
+          "logo_trasferta": "assets/loghi/asi/squadra-189.webp"
         },
         {
           "fonte": "asi",

@@ -174,20 +174,6 @@
       "logo_trasferta": "assets/loghi/asi/squadra-191.webp"
     },
     {
-      "gara": "977",
-      "giornata": "3",
-      "data": "2026-12-20 12:00",
-      "casa": "Astrovolley Portici",
-      "trasferta": "Indomita Sport Academy",
-      "risultato": "",
-      "parziali": "",
-      "palestra": "LS \"Filippo Silvestri\"",
-      "indirizzo": "Piazza San Pasquale, 1, Portici",
-      "stato": "pending",
-      "logo_casa": "assets/loghi/asi/squadra-186.webp",
-      "logo_trasferta": "assets/loghi/asi/squadra-189.webp"
-    },
-    {
       "gara": "975",
       "giornata": "3",
       "data": "2026-12-23 21:00",
@@ -200,6 +186,20 @@
       "stato": "pending",
       "logo_casa": "assets/loghi/asi/squadra-204.webp",
       "logo_trasferta": "assets/loghi/asi/squadra-190.webp"
+    },
+    {
+      "gara": "977",
+      "giornata": "3",
+      "data": "2027-01-03 18:00",
+      "casa": "Astrovolley Portici",
+      "trasferta": "Indomita Sport Academy",
+      "risultato": "",
+      "parziali": "",
+      "palestra": "LS \"Filippo Silvestri\"",
+      "indirizzo": "Piazza San Pasquale, 1, Portici",
+      "stato": "pending",
+      "logo_casa": "assets/loghi/asi/squadra-186.webp",
+      "logo_trasferta": "assets/loghi/asi/squadra-189.webp"
     },
     {
       "gara": "978",
