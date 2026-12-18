@@ -1,7 +1,7 @@
 {
   "societa": "ASD ASTROVOLLEY",
   "stagione": "2026/27",
-  "generato_il": "2026-12-17T20:52:10+00:00",
+  "generato_il": "2026-12-18T00:00:21+00:00",
   "fonte_primaria": "fipav_napoli",
   "live": {
     "base_url": "https://www.fipavnapoli.it",
@@ -4755,12 +4755,12 @@
           "data": "2026-12-17 21:00",
           "casa": "Kleos Volley",
           "trasferta": "Oplontis",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 0",
+          "parziali": "25-17 25-20 25-16",
           "palestra": "ITC \"Don Luigi Sturzo\"",
           "indirizzo": "Via Gabriele D'Annunzio, 23, Castellammare di Stabia",
           "gara": "832",
-          "stato": "pending",
+          "stato": "completed",
           "logo_casa": "assets/loghi/asi/squadra-171.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-148.webp"
         },
@@ -4773,12 +4773,12 @@
           "data": "2026-12-17 21:30",
           "casa": "Volley Mugnano Thunder",
           "trasferta": "Ziosta Suri Sport",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 0",
+          "parziali": "25-15 25-10 25-23",
           "palestra": "SMS \"Illuminato - Cirino\"",
           "indirizzo": "Via Cesare Pavese, Trav. I, 4, Mugnano di Napoli",
           "gara": "833",
-          "stato": "pending",
+          "stato": "completed",
           "logo_casa": "assets/loghi/asi/squadra-153.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-170.webp"
         },
@@ -6495,6 +6495,28 @@
       ],
       "standings": [
         {
+          "squadra": "Kleos Volley",
+          "punti": 18,
+          "pg": 6,
+          "pv": 6,
+          "pp": 0,
+          "sf": 18,
+          "ss": 2,
+          "pf": 488,
+          "ps": 367
+        },
+        {
+          "squadra": "Volley Mugnano Thunder",
+          "punti": 18,
+          "pg": 7,
+          "pv": 6,
+          "pp": 1,
+          "sf": 19,
+          "ss": 5,
+          "pf": 572,
+          "ps": 456
+        },
+        {
           "squadra": "CS Volley FQL",
           "punti": 16,
           "pg": 7,
@@ -6504,28 +6526,6 @@
           "ss": 7,
           "pf": 584,
           "ps": 475
-        },
-        {
-          "squadra": "Kleos Volley",
-          "punti": 15,
-          "pg": 5,
-          "pv": 5,
-          "pp": 0,
-          "sf": 15,
-          "ss": 2,
-          "pf": 413,
-          "ps": 314
-        },
-        {
-          "squadra": "Volley Mugnano Thunder",
-          "punti": 15,
-          "pg": 6,
-          "pv": 5,
-          "pp": 1,
-          "sf": 16,
-          "ss": 5,
-          "pf": 497,
-          "ps": 408
         },
         {
           "squadra": "Volley Meta",
@@ -6563,13 +6563,13 @@
         {
           "squadra": "Oplontis",
           "punti": 7,
-          "pg": 6,
+          "pg": 7,
           "pv": 2,
-          "pp": 4,
+          "pp": 5,
           "sf": 11,
-          "ss": 12,
-          "pf": 486,
-          "ps": 505
+          "ss": 15,
+          "pf": 539,
+          "ps": 580
         },
         {
           "squadra": "Smile Team",
@@ -6618,13 +6618,13 @@
         {
           "squadra": "Ziosta Suri Sport",
           "punti": 0,
-          "pg": 5,
+          "pg": 6,
           "pv": 0,
-          "pp": 5,
+          "pp": 6,
           "sf": 0,
-          "ss": 15,
-          "pf": 245,
-          "ps": 375
+          "ss": 18,
+          "pf": 293,
+          "ps": 450
         }
       ]
     }
