@@ -1,7 +1,7 @@
 {
   "societa": "ASD ASTROVOLLEY",
   "stagione": "2026/27",
-  "generato_il": "2026-12-19T22:50:14+00:00",
+  "generato_il": "2026-12-20T20:23:07+00:00",
   "fonte_primaria": "fipav_napoli",
   "live": {
     "base_url": "https://www.fipavnapoli.it",
@@ -127,8 +127,8 @@
           "giornata": "2",
           "casa": "ACADEMY VOLLEY FIAMMA",
           "trasferta": "SPORTING PORTICI",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 1",
+          "parziali": "25-22 25-7 21-25 25-14",
           "palestra": "PALESTRA COMUNALE PITTONI",
           "impianto": "PALESTRA COMUNALE PITTONI TORRE ANNUNZIATA NA VIA BOTTARO 96",
           "indirizzo": "VIA BOTTARO 96, TORRE ANNUNZIATA NA",
@@ -144,8 +144,8 @@
           "giornata": "2",
           "casa": "L'IMPRONTA ANDROMEDA",
           "trasferta": "SANTA MARIA ROSA NOVA",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 1",
+          "parziali": "25-21 21-25 25-23 25-19",
           "palestra": "TENDOSTRUTTURA SMS E. BORRELLI",
           "impianto": "TENDOSTRUTTURA SMS E. BORRELLI SANTA MARIA LA CARITA' NA VIA SCAFATI",
           "indirizzo": "VIA SCAFATI, SANTA MARIA LA CARITA' NA",
@@ -999,6 +999,28 @@
           "ps": 89
         },
         {
+          "squadra": "ACADEMY VOLLEY FIAMMA",
+          "punti": 6,
+          "pg": 2,
+          "pv": 2,
+          "pp": 0,
+          "sf": 6,
+          "ss": 1,
+          "pf": 172,
+          "ps": 123
+        },
+        {
+          "squadra": "L'IMPRONTA ANDROMEDA",
+          "punti": 6,
+          "pg": 2,
+          "pv": 2,
+          "pp": 0,
+          "sf": 6,
+          "ss": 1,
+          "pf": 171,
+          "ps": 137
+        },
+        {
           "squadra": "ASD PARCO CITTÀ",
           "punti": 3,
           "pg": 1,
@@ -1010,37 +1032,26 @@
           "ps": 40
         },
         {
-          "squadra": "L'IMPRONTA ANDROMEDA",
-          "punti": 3,
-          "pg": 1,
-          "pv": 1,
-          "pp": 0,
-          "sf": 3,
-          "ss": 0,
-          "pf": 75,
-          "ps": 49
-        },
-        {
-          "squadra": "ACADEMY VOLLEY FIAMMA",
-          "punti": 3,
-          "pg": 1,
-          "pv": 1,
-          "pp": 0,
-          "sf": 3,
-          "ss": 0,
-          "pf": 76,
-          "ps": 55
-        },
-        {
           "squadra": "SANTA MARIA ROSA NOVA",
           "punti": 0,
-          "pg": 1,
+          "pg": 2,
           "pv": 0,
-          "pp": 1,
-          "sf": 0,
-          "ss": 3,
-          "pf": 64,
-          "ps": 79
+          "pp": 2,
+          "sf": 1,
+          "ss": 6,
+          "pf": 152,
+          "ps": 175
+        },
+        {
+          "squadra": "SPORTING PORTICI",
+          "punti": 0,
+          "pg": 2,
+          "pv": 0,
+          "pp": 2,
+          "sf": 1,
+          "ss": 6,
+          "pf": 117,
+          "ps": 171
         },
         {
           "squadra": "ASD ERCOLANO",
@@ -1052,17 +1063,6 @@
           "ss": 3,
           "pf": 55,
           "ps": 76
-        },
-        {
-          "squadra": "SPORTING PORTICI",
-          "punti": 0,
-          "pg": 1,
-          "pv": 0,
-          "pp": 1,
-          "sf": 0,
-          "ss": 3,
-          "pf": 49,
-          "ps": 75
         },
         {
           "squadra": "VICO EQUENSE",
@@ -1162,8 +1162,8 @@
           "giornata": "2",
           "casa": "GIS OTTAVIANO",
           "trasferta": "AIRONI VOLLEY",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 0",
+          "parziali": "25-18 25-22 25-14",
           "palestra": "PALAZZETTO DELLO SPORT OTTAVIANO",
           "impianto": "PALAZZETTO DELLO SPORT OTTAVIANO OTTAVIANO NA VIA VINCENZO IROLLI, 26",
           "indirizzo": "VIA VINCENZO IROLLI, 26, OTTAVIANO NA",
@@ -1213,8 +1213,8 @@
           "giornata": "2",
           "casa": "ASD ASTROVOLLEY",
           "trasferta": "UISP VOLLEY ERCOLANO",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 0",
+          "parziali": "25-21 25-14 25-23",
           "palestra": "LICEO SCIENTIFICO STATALE FILIPPO SILVESTRI",
           "impianto": "LICEO SCIENTIFICO STATALE FILIPPO SILVESTRI PORTICI PORTICI NA PIAZZA SAN PASQUALE 1",
           "indirizzo": "PIAZZA SAN PASQUALE 1, PORTICI PORTICI NA",
@@ -2312,6 +2312,28 @@
       ],
       "standings": [
         {
+          "squadra": "GIS OTTAVIANO",
+          "punti": 6,
+          "pg": 2,
+          "pv": 2,
+          "pp": 0,
+          "sf": 6,
+          "ss": 0,
+          "pf": 154,
+          "ps": 124
+        },
+        {
+          "squadra": "ASD ASTROVOLLEY",
+          "punti": 5,
+          "pg": 2,
+          "pv": 2,
+          "pp": 0,
+          "sf": 6,
+          "ss": 2,
+          "pf": 179,
+          "ps": 164
+        },
+        {
           "squadra": "L'IMPRONTA ANDROMEDA",
           "punti": 3,
           "pg": 1,
@@ -2321,17 +2343,6 @@
           "ss": 0,
           "pf": 75,
           "ps": 47
-        },
-        {
-          "squadra": "GIS OTTAVIANO",
-          "punti": 3,
-          "pg": 1,
-          "pv": 1,
-          "pp": 0,
-          "sf": 3,
-          "ss": 0,
-          "pf": 79,
-          "ps": 70
         },
         {
           "squadra": "MINERVA MEDICA FLYER",
@@ -2356,37 +2367,26 @@
           "ps": 137
         },
         {
-          "squadra": "ASD ASTROVOLLEY",
-          "punti": 2,
-          "pg": 1,
-          "pv": 1,
-          "pp": 0,
-          "sf": 3,
-          "ss": 2,
-          "pf": 104,
-          "ps": 106
-        },
-        {
           "squadra": "AIRONI VOLLEY",
           "punti": 1,
-          "pg": 1,
+          "pg": 2,
           "pv": 0,
-          "pp": 1,
+          "pp": 2,
           "sf": 2,
-          "ss": 3,
-          "pf": 106,
-          "ps": 104
+          "ss": 6,
+          "pf": 160,
+          "ps": 179
         },
         {
           "squadra": "UISP VOLLEY ERCOLANO",
           "punti": 0,
-          "pg": 1,
+          "pg": 2,
           "pv": 0,
-          "pp": 1,
+          "pp": 2,
           "sf": 0,
-          "ss": 3,
-          "pf": 70,
-          "ps": 79
+          "ss": 6,
+          "pf": 128,
+          "ps": 154
         },
         {
           "squadra": "ASD VOLLEY VOLLA",
@@ -2748,7 +2748,7 @@
           "campionato_id": "94273",
           "campionato": "UNDER 19 FEMMNILE - ECCELLENZA 2 - GIRONE B",
           "girone": "UNDER 19 FEMMNILE - ECCELLENZA 2 - GIRONE B",
-          "data": "2027-01-07 21:00",
+          "data": "2027-01-10 16:15",
           "giornata": "7",
           "casa": "CALVIZZANO VOLLEY BLU",
           "trasferta": "ASD VOLLEY VOLLA",
@@ -4791,12 +4791,12 @@
           "data": "2026-12-20 17:00",
           "casa": "Libertas Sorrento",
           "trasferta": "Volley Mugnano Flame",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 0",
+          "parziali": "25-18 30-28 25-23",
           "palestra": "LS \"G. Salvemini\"",
           "indirizzo": "Via Sant'Antonio, 2, Sorrento",
           "gara": "834",
-          "stato": "pending",
+          "stato": "completed",
           "logo_casa": "assets/loghi/asi/squadra-146.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-152.webp"
         },
@@ -4809,12 +4809,12 @@
           "data": "2026-12-20 18:00",
           "casa": "ASD Astrovolley",
           "trasferta": "Smile Team",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "0 - 3",
+          "parziali": "19-25 22-25 20-25",
           "palestra": "IC \"Custra\"",
           "indirizzo": "Via Modigliani, 1, Cercola",
           "gara": "835",
-          "stato": "pending",
+          "stato": "completed",
           "logo_casa": "assets/loghi/asi/squadra-149.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-147.webp"
         },
@@ -6539,6 +6539,17 @@
           "ps": 408
         },
         {
+          "squadra": "Libertas Sorrento",
+          "punti": 13,
+          "pg": 7,
+          "pv": 5,
+          "pp": 2,
+          "sf": 15,
+          "ss": 10,
+          "pf": 563,
+          "ps": 491
+        },
+        {
           "squadra": "Volley Pimonte",
           "punti": 12,
           "pg": 7,
@@ -6550,15 +6561,15 @@
           "ps": 543
         },
         {
-          "squadra": "Libertas Sorrento",
-          "punti": 10,
+          "squadra": "Smile Team",
+          "punti": 9,
           "pg": 6,
-          "pv": 4,
-          "pp": 2,
-          "sf": 12,
-          "ss": 10,
-          "pf": 483,
-          "ps": 422
+          "pv": 3,
+          "pp": 3,
+          "sf": 11,
+          "ss": 11,
+          "pf": 441,
+          "ps": 477
         },
         {
           "squadra": "Oplontis",
@@ -6572,26 +6583,15 @@
           "ps": 580
         },
         {
-          "squadra": "Smile Team",
-          "punti": 6,
-          "pg": 5,
-          "pv": 2,
-          "pp": 3,
-          "sf": 8,
-          "ss": 11,
-          "pf": 366,
-          "ps": 416
-        },
-        {
           "squadra": "Volley Mugnano Flame",
           "punti": 6,
-          "pg": 5,
+          "pg": 6,
           "pv": 2,
-          "pp": 3,
+          "pp": 4,
           "sf": 7,
-          "ss": 10,
-          "pf": 341,
-          "ps": 379
+          "ss": 13,
+          "pf": 410,
+          "ps": 459
         },
         {
           "squadra": "La Fenice",
@@ -6607,13 +6607,13 @@
         {
           "squadra": "ASD Astrovolley",
           "punti": 0,
-          "pg": 6,
+          "pg": 7,
           "pv": 0,
-          "pp": 6,
+          "pp": 7,
           "sf": 1,
-          "ss": 18,
-          "pf": 322,
-          "ps": 466
+          "ss": 21,
+          "pf": 383,
+          "ps": 541
         },
         {
           "squadra": "Ziosta Suri Sport",
