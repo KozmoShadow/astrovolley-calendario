@@ -1,7 +1,7 @@
 {
   "societa": "ASD ASTROVOLLEY",
   "stagione": "2026/27",
-  "generato_il": "2026-12-20T20:23:07+00:00",
+  "generato_il": "2026-12-23T21:42:18+00:00",
   "fonte_primaria": "fipav_napoli",
   "live": {
     "base_url": "https://www.fipavnapoli.it",
@@ -110,8 +110,8 @@
           "giornata": "2",
           "casa": "ASD PARCO CITTÀ",
           "trasferta": "ASD ERCOLANO",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 0",
+          "parziali": "25-9 25-11 25-21",
           "palestra": "PALESTRA SMS ANGIOLETTI",
           "impianto": "PALESTRA SMS ANGIOLETTI TORRE DEL GRECO NA VIA GIOVANNI XXIII",
           "indirizzo": "VIA GIOVANNI XXIII, TORRE DEL GRECO NA",
@@ -988,6 +988,17 @@
       ],
       "standings": [
         {
+          "squadra": "ASD PARCO CITTÀ",
+          "punti": 6,
+          "pg": 2,
+          "pv": 2,
+          "pp": 0,
+          "sf": 6,
+          "ss": 0,
+          "pf": 150,
+          "ps": 81
+        },
+        {
           "squadra": "ASD ASTROVOLLEY",
           "punti": 6,
           "pg": 2,
@@ -1021,17 +1032,6 @@
           "ps": 137
         },
         {
-          "squadra": "ASD PARCO CITTÀ",
-          "punti": 3,
-          "pg": 1,
-          "pv": 1,
-          "pp": 0,
-          "sf": 3,
-          "ss": 0,
-          "pf": 75,
-          "ps": 40
-        },
-        {
           "squadra": "SANTA MARIA ROSA NOVA",
           "punti": 0,
           "pg": 2,
@@ -1056,13 +1056,13 @@
         {
           "squadra": "ASD ERCOLANO",
           "punti": 0,
-          "pg": 1,
+          "pg": 2,
           "pv": 0,
-          "pp": 1,
+          "pp": 2,
           "sf": 0,
-          "ss": 3,
-          "pf": 55,
-          "ps": 76
+          "ss": 6,
+          "pf": 96,
+          "ps": 151
         },
         {
           "squadra": "VICO EQUENSE",
@@ -1179,8 +1179,8 @@
           "giornata": "2",
           "casa": "ASD PARCO CITTÀ",
           "trasferta": "L'IMPRONTA ANDROMEDA",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "0 - 3",
+          "parziali": "11-25 13-25 13-25",
           "palestra": "PALESTRA SMS ANGIOLETTI",
           "impianto": "PALESTRA SMS ANGIOLETTI TORRE DEL GRECO NA VIA GIOVANNI XXIII",
           "indirizzo": "VIA GIOVANNI XXIII, TORRE DEL GRECO NA",
@@ -2312,6 +2312,17 @@
       ],
       "standings": [
         {
+          "squadra": "L'IMPRONTA ANDROMEDA",
+          "punti": 6,
+          "pg": 2,
+          "pv": 2,
+          "pp": 0,
+          "sf": 6,
+          "ss": 0,
+          "pf": 150,
+          "ps": 84
+        },
+        {
           "squadra": "GIS OTTAVIANO",
           "punti": 6,
           "pg": 2,
@@ -2332,17 +2343,6 @@
           "ss": 2,
           "pf": 179,
           "ps": 164
-        },
-        {
-          "squadra": "L'IMPRONTA ANDROMEDA",
-          "punti": 3,
-          "pg": 1,
-          "pv": 1,
-          "pp": 0,
-          "sf": 3,
-          "ss": 0,
-          "pf": 75,
-          "ps": 47
         },
         {
           "squadra": "MINERVA MEDICA FLYER",
@@ -2402,13 +2402,13 @@
         {
           "squadra": "ASD PARCO CITTÀ",
           "punti": 0,
-          "pg": 0,
+          "pg": 1,
           "pv": 0,
-          "pp": 0,
+          "pp": 1,
           "sf": 0,
-          "ss": 0,
-          "pf": 0,
-          "ps": 0
+          "ss": 3,
+          "pf": 37,
+          "ps": 75
         }
       ]
     },
