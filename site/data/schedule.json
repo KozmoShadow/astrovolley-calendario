@@ -1,7 +1,7 @@
 {
   "societa": "ASD ASTROVOLLEY",
   "stagione": "2026/27",
-  "generato_il": "2026-12-27T21:12:05+00:00",
+  "generato_il": "2026-12-29T00:49:45+00:00",
   "fonte_primaria": "fipav_napoli",
   "live": {
     "base_url": "https://www.fipavnapoli.it",
@@ -5677,12 +5677,12 @@
           "data": "2026-12-21 21:30",
           "casa": "Oplontis",
           "trasferta": "La Fenice",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "2 - 3",
+          "parziali": "25-16 24-26 17-25 25-19 14-16",
           "palestra": "Palestra \"Catello Scala\"",
           "indirizzo": "Via Capuozzo, Torre Annunziata",
           "gara": "836",
-          "stato": "pending",
+          "stato": "completed",
           "logo_casa": "assets/loghi/asi/squadra-148.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-169.webp"
         },
@@ -5721,24 +5721,6 @@
           "stato": "pending",
           "logo_casa": "assets/loghi/asi/squadra-152.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-171.webp"
-        },
-        {
-          "fonte": "asi",
-          "campionato_id": "asi-open-misto-elite",
-          "campionato": "Open Misto Élite - Girone Unico",
-          "girone": "Open Misto Élite - Girone Unico",
-          "giornata": "8",
-          "data": "2026-12-30 20:45",
-          "casa": "Ziosta Suri Sport",
-          "trasferta": "ASD Astrovolley",
-          "risultato": "",
-          "parziali": "",
-          "palestra": "IC 72 \"Palasciano\"",
-          "indirizzo": "Via Domenico Padula, 131, Napoli",
-          "gara": "838",
-          "stato": "pending",
-          "logo_casa": "assets/loghi/asi/squadra-170.webp",
-          "logo_trasferta": "assets/loghi/asi/squadra-149.webp"
         },
         {
           "fonte": "asi",
@@ -6153,6 +6135,24 @@
           "stato": "pending",
           "logo_casa": "assets/loghi/asi/squadra-169.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-157.webp"
+        },
+        {
+          "fonte": "asi",
+          "campionato_id": "asi-open-misto-elite",
+          "campionato": "Open Misto Élite - Girone Unico",
+          "girone": "Open Misto Élite - Girone Unico",
+          "giornata": "8",
+          "data": "2027-01-27 20:45",
+          "casa": "Ziosta Suri Sport",
+          "trasferta": "ASD Astrovolley",
+          "risultato": "",
+          "parziali": "",
+          "palestra": "IC 72 \"Palasciano\"",
+          "indirizzo": "Via Domenico Padula, 131, Napoli",
+          "gara": "838",
+          "stato": "pending",
+          "logo_casa": "assets/loghi/asi/squadra-170.webp",
+          "logo_trasferta": "assets/loghi/asi/squadra-149.webp"
         },
         {
           "fonte": "asi",
@@ -7423,14 +7423,14 @@
         },
         {
           "squadra": "Oplontis",
-          "punti": 7,
-          "pg": 7,
+          "punti": 8,
+          "pg": 8,
           "pv": 2,
-          "pp": 5,
-          "sf": 11,
-          "ss": 15,
-          "pf": 539,
-          "ps": 580
+          "pp": 6,
+          "sf": 13,
+          "ss": 18,
+          "pf": 644,
+          "ps": 682
         },
         {
           "squadra": "Volley Mugnano Flame",
@@ -7445,14 +7445,14 @@
         },
         {
           "squadra": "La Fenice",
-          "punti": 4,
-          "pg": 6,
-          "pv": 1,
+          "punti": 6,
+          "pg": 7,
+          "pv": 2,
           "pp": 5,
-          "sf": 6,
-          "ss": 15,
-          "pf": 400,
-          "ps": 477
+          "sf": 9,
+          "ss": 17,
+          "pf": 502,
+          "ps": 582
         },
         {
           "squadra": "ASD Astrovolley",
