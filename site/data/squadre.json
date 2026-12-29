@@ -36,6 +36,12 @@
       "nome": "Seconda Divisione Maschile",
       "campionato": "seconda divisione maschile",
       "nomi": ["ASD ASTROVOLLEY"]
+    },
+    {
+      "slug": "open-femminile",
+      "nome": "Open Femminile",
+      "campionato": "open femminile",
+      "nomi": ["ASD Astrovolley"]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "societa": "ASD ASTROVOLLEY",
   "stagione": "2026/27",
-  "generato_il": "2026-12-29T00:49:45+00:00",
+  "generato_il": "2026-12-29T12:44:59+00:00",
   "fonte_primaria": "fipav_napoli",
   "live": {
     "base_url": "https://www.fipavnapoli.it",
@@ -13,6 +13,11 @@
   "asi": {
     "tornei": [
       {
+        "id": "asi-open-femminile",
+        "tournament_id": "13_pool_37",
+        "titolo": "Open Femminile - Girone Unico"
+      },
+      {
         "id": "asi-open-misto-elite",
         "tournament_id": "10_pool_19",
         "titolo": "Open Misto Élite - Girone Unico"
@@ -21,11 +26,6 @@
         "id": "asi-open-misto-promozionale",
         "tournament_id": "14_pool_22",
         "titolo": "Open Misto Promozionale - Girone Unico"
-      },
-      {
-        "id": "open-femminile-girone-unico",
-        "tournament_id": "13_pool_37",
-        "titolo": "Open Femminile - Girone Unico"
       }
     ]
   },
@@ -3006,7 +3006,7 @@
       ]
     },
     {
-      "id": "open-femminile-girone-unico",
+      "id": "asi-open-femminile",
       "titolo": "Open Femminile - Girone Unico",
       "fonte": "asi",
       "categoria": "Giovanile",
@@ -3015,7 +3015,7 @@
       "matches": [
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "1",
@@ -3033,7 +3033,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "2",
@@ -3051,7 +3051,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "1",
@@ -3069,7 +3069,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "1",
@@ -3087,7 +3087,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "2",
@@ -3105,7 +3105,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "2",
@@ -3123,7 +3123,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "3",
@@ -3141,7 +3141,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "3",
@@ -3159,7 +3159,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "3",
@@ -3177,7 +3177,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "4",
@@ -3195,7 +3195,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "4",
@@ -3213,7 +3213,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "4",
@@ -3231,7 +3231,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "5",
@@ -3249,7 +3249,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "5",
@@ -3267,7 +3267,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "5",
@@ -3285,7 +3285,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "6",
@@ -3303,7 +3303,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "6",
@@ -3321,7 +3321,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "6",
@@ -3339,7 +3339,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "7",
@@ -3357,7 +3357,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "7",
@@ -3375,7 +3375,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "7",
@@ -3393,7 +3393,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "8",
@@ -3411,7 +3411,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "8",
@@ -3429,7 +3429,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "8",
@@ -3447,7 +3447,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "9",
@@ -3465,7 +3465,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "10",
@@ -3483,7 +3483,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "9",
@@ -3501,7 +3501,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "9",
@@ -3519,7 +3519,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "10",
@@ -3537,7 +3537,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "10",
@@ -3555,7 +3555,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "11",
@@ -3573,7 +3573,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "11",
@@ -3591,7 +3591,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "11",
@@ -3609,7 +3609,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "12",
@@ -3627,7 +3627,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "12",
@@ -3645,7 +3645,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "12",
@@ -3663,7 +3663,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "13",
@@ -3681,7 +3681,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "13",
@@ -3699,7 +3699,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "13",
@@ -3717,7 +3717,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "14",
@@ -3735,7 +3735,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "14",
@@ -3753,7 +3753,7 @@
         },
         {
           "fonte": "asi",
-          "campionato_id": "open-femminile-girone-unico",
+          "campionato_id": "asi-open-femminile",
           "campionato": "Open Femminile - Girone Unico",
           "girone": "Open Femminile - Girone Unico",
           "giornata": "14",
