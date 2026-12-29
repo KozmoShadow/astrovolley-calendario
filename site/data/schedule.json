@@ -1,7 +1,7 @@
 {
   "societa": "ASD ASTROVOLLEY",
   "stagione": "2026/27",
-  "generato_il": "2026-12-29T12:44:59+00:00",
+  "generato_il": "2026-12-29T22:31:14+00:00",
   "fonte_primaria": "fipav_napoli",
   "live": {
     "base_url": "https://www.fipavnapoli.it",
@@ -5695,12 +5695,12 @@
           "data": "2026-12-28 21:00",
           "casa": "Volley Pimonte",
           "trasferta": "CS Volley FQL",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 2",
+          "parziali": "20-25 25-16 31-29 20-25 15-11",
           "palestra": "SMS \"Ernesto Apuzzo\"",
           "indirizzo": "Via Santo Spirito, 6, Pimonte",
           "gara": "839",
-          "stato": "pending",
+          "stato": "completed",
           "logo_casa": "assets/loghi/asi/squadra-156.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-159.webp"
         },
@@ -7368,14 +7368,14 @@
         },
         {
           "squadra": "CS Volley FQL",
-          "punti": 16,
-          "pg": 7,
+          "punti": 17,
+          "pg": 8,
           "pv": 5,
-          "pp": 2,
-          "sf": 18,
-          "ss": 7,
-          "pf": 584,
-          "ps": 475
+          "pp": 3,
+          "sf": 20,
+          "ss": 10,
+          "pf": 690,
+          "ps": 586
         },
         {
           "squadra": "Volley Meta",
@@ -7389,6 +7389,17 @@
           "ps": 408
         },
         {
+          "squadra": "Volley Pimonte",
+          "punti": 14,
+          "pg": 8,
+          "pv": 5,
+          "pp": 3,
+          "sf": 17,
+          "ss": 14,
+          "pf": 667,
+          "ps": 649
+        },
+        {
           "squadra": "Libertas Sorrento",
           "punti": 13,
           "pg": 7,
@@ -7398,17 +7409,6 @@
           "ss": 10,
           "pf": 563,
           "ps": 491
-        },
-        {
-          "squadra": "Volley Pimonte",
-          "punti": 12,
-          "pg": 7,
-          "pv": 4,
-          "pp": 3,
-          "sf": 14,
-          "ss": 12,
-          "pf": 556,
-          "ps": 543
         },
         {
           "squadra": "Smile Team",
