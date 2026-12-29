@@ -547,7 +547,19 @@ mezzo campionato: non togliere quel controllo.
 - Gli slug sono in `site/data/squadre.json` e **non vanno cambiati** una volta
   diffusi: i link gia' incollati smetterebbero di funzionare. Per cambiare il
   nome mostrato si modifica `nome`, non `slug`. (Slug attuali: `under-19`,
-  `misto-dirigenziale`, `misto-cercola`, `misto-portici`.)
+  `misto-dirigenziale`, `misto-cercola`, `misto-portici`,
+  `seconda-divisione-femminile`, `seconda-divisione-maschile`,
+  `open-femminile`.)
+- **Una squadra nuova non compare da sola**: `squadre.json` e' anche l'elenco
+  delle card della home e la regola con cui il sito attribuisce le partite a una
+  squadra. Se l'importer scarica un campionato nuovo dove giochiamo (l'API ASI
+  lo fa da sola, cercando i nomi in `nomi`) ma `squadre.json` non ha la voce,
+  le partite entrano in `schedule.json` e restano invisibili. Aggiungere la
+  voce *e* il `campionato` giusto, altrimenti la nuova squadra si prende anche
+  le partite dell'Under 19: hanno lo stesso nome, "ASD Astrovolley".
+- I tornei ASI hanno un id stabile scritto in `config.json`
+  (`asi.id_per_torneo`). Senza, l'id viene ricavato dal titolo del campionato e
+  cambia se il titolo cambia, portandosi dietro file, link e anteprime.
 - **Non confondere lo slug della squadra con l'id del campionato**: `?campionato=`
   usa l'id (`asi-open-misto-elite`, `fipav-94273`), che e' anche il nome dei
   file in `data/asi/`. Rinominare quello significa rinominare i file e
