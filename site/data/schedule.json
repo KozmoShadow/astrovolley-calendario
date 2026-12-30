@@ -1,7 +1,7 @@
 {
   "societa": "ASD ASTROVOLLEY",
   "stagione": "2026/27",
-  "generato_il": "2026-12-29T22:31:14+00:00",
+  "generato_il": "2026-12-30T23:47:38+00:00",
   "fonte_primaria": "fipav_napoli",
   "live": {
     "base_url": "https://www.fipavnapoli.it",
@@ -5713,12 +5713,12 @@
           "data": "2026-12-29 21:30",
           "casa": "Volley Mugnano Flame",
           "trasferta": "Kleos Volley",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "0 - 3",
+          "parziali": "21-25 15-25 17-25",
           "palestra": "SMS \"Illuminato - Cirino\"",
           "indirizzo": "Via Cesare Pavese, Trav. I, 4, Mugnano di Napoli",
           "gara": "840",
-          "stato": "pending",
+          "stato": "completed",
           "logo_casa": "assets/loghi/asi/squadra-152.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-171.webp"
         },
@@ -5731,12 +5731,12 @@
           "data": "2026-12-30 21:00",
           "casa": "Smile Team",
           "trasferta": "Libertas Sorrento",
-          "risultato": "",
-          "parziali": "",
+          "risultato": "3 - 0",
+          "parziali": "25-17 25-20 25-23",
           "palestra": "SMS \"M. Schipa\"",
           "indirizzo": "Plesso Troise - Vico Troise, ang. C.so V. Emanuele, Napoli",
           "gara": "837",
-          "stato": "pending",
+          "stato": "completed",
           "logo_casa": "assets/loghi/asi/squadra-147.webp",
           "logo_trasferta": "assets/loghi/asi/squadra-146.webp"
         },
@@ -7346,14 +7346,14 @@
       "standings": [
         {
           "squadra": "Kleos Volley",
-          "punti": 18,
-          "pg": 6,
-          "pv": 6,
+          "punti": 21,
+          "pg": 7,
+          "pv": 7,
           "pp": 0,
-          "sf": 18,
+          "sf": 21,
           "ss": 2,
-          "pf": 488,
-          "ps": 367
+          "pf": 563,
+          "ps": 420
         },
         {
           "squadra": "Volley Mugnano Thunder",
@@ -7402,24 +7402,24 @@
         {
           "squadra": "Libertas Sorrento",
           "punti": 13,
-          "pg": 7,
+          "pg": 8,
           "pv": 5,
-          "pp": 2,
+          "pp": 3,
           "sf": 15,
-          "ss": 10,
-          "pf": 563,
-          "ps": 491
+          "ss": 13,
+          "pf": 623,
+          "ps": 566
         },
         {
           "squadra": "Smile Team",
-          "punti": 9,
-          "pg": 6,
-          "pv": 3,
+          "punti": 12,
+          "pg": 7,
+          "pv": 4,
           "pp": 3,
-          "sf": 11,
+          "sf": 14,
           "ss": 11,
-          "pf": 441,
-          "ps": 477
+          "pf": 516,
+          "ps": 537
         },
         {
           "squadra": "Oplontis",
@@ -7433,17 +7433,6 @@
           "ps": 682
         },
         {
-          "squadra": "Volley Mugnano Flame",
-          "punti": 6,
-          "pg": 6,
-          "pv": 2,
-          "pp": 4,
-          "sf": 7,
-          "ss": 13,
-          "pf": 410,
-          "ps": 459
-        },
-        {
           "squadra": "La Fenice",
           "punti": 6,
           "pg": 7,
@@ -7453,6 +7442,17 @@
           "ss": 17,
           "pf": 502,
           "ps": 582
+        },
+        {
+          "squadra": "Volley Mugnano Flame",
+          "punti": 6,
+          "pg": 7,
+          "pv": 2,
+          "pp": 5,
+          "sf": 7,
+          "ss": 16,
+          "pf": 463,
+          "ps": 534
         },
         {
           "squadra": "ASD Astrovolley",
